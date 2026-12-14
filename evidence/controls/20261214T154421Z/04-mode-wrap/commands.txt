@@ -1,0 +1,40 @@
+step 100 ms
+break 0x000118
+dump iram 0x0e 0x19
+set hardware port[3] 0xfb
+step 30 ms
+state
+dump iram 0x0e 0x19
+set hardware port[3] 0xff
+step 30 ms
+set hardware port[3] 0xfb
+step 30 ms
+state
+dump iram 0x0e 0x19
+set hardware port[3] 0xff
+step 30 ms
+set hardware port[3] 0xfb
+step 30 ms
+state
+dump iram 0x0e 0x19
+set hardware port[3] 0xff
+step 30 ms
+set hardware port[3] 0xfb
+step 30 ms
+state
+dump iram 0x0e 0x19
+set hardware port[3] 0xff
+step 30 ms
+set hardware port[3] 0xfb
+step 30 ms
+state
+dump iram 0x0e 0x19
+set hardware port[3] 0xff
+step 30 ms
+set hardware port[3] 0xfb
+step 30 ms
+state
+dump iram 0x0e 0x19
+set hardware port[3] 0xff
+step 30 ms
+quit

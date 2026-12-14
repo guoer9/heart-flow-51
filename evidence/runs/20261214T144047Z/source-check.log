@@ -1,0 +1,12 @@
+firmware/Makefile: OK
+firmware/src/effects.c: OK
+firmware/src/lcd.c: OK
+firmware/src/main.c: OK
+firmware/include/board.h: OK
+firmware/include/effects.h: OK
+firmware/include/glyphs.h: OK
+firmware/include/lcd.h: OK
+tests/test_effects.c: OK
+tools/check_environment.sh: OK
+tools/test_effects.sh: OK
+tools/record_validation.sh: OK

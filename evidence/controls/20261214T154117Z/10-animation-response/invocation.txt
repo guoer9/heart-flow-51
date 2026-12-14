@@ -1,0 +1,1 @@
+$ /opt/homebrew/bin/s51 -q -t C52 -X 12M /Volumes/2tb/mydata/code/业务作业/周俊杰作业/单片机/firmware/build/heart_flow.ihx < /Volumes/2tb/mydata/code/业务作业/周俊杰作业/单片机/evidence/controls/20261214T154117Z/10-animation-response/commands.txt

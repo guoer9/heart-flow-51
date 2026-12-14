@@ -1,0 +1,11 @@
+sample=1 time_ms=220.887 P3.7=0
+sample=2 time_ms=280.921 P3.7=1
+sample=3 time_ms=380.921 P3.7=1
+sample=4 time_ms=431.130 P3.7=0
+sample=5 time_ms=491.131 P3.7=1
+sample=6 time_ms=501.156 P3.7=0
+sample=7 time_ms=561.201 P3.7=1
+sample=8 time_ms=571.226 P3.7=0
+sample=9 time_ms=631.271 P3.7=1
+sample=10 time_ms=731.271 P3.7=1
+PASS P3.7: one 60 ms pulse for held Mode; three 60 ms pulses with 10 ms gaps for simultaneous keys

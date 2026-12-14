@@ -1,0 +1,24 @@
+step 100 ms
+break sfr w 0xb0
+dump iram 0x0e 0x19
+set hardware port[3] 0xfb
+step 100 ms
+state
+info hardware port[3]
+dump iram 0x0e 0x19
+set hardware port[3] 0xff
+step 100 ms
+state
+info hardware port[3]
+dump iram 0x0e 0x19
+set hardware port[3] 0xfb
+step 100 ms
+state
+info hardware port[3]
+dump iram 0x0e 0x19
+set hardware port[3] 0xff
+step 100 ms
+state
+info hardware port[3]
+dump iram 0x0e 0x19
+quit

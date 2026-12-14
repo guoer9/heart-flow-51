@@ -1,0 +1,17 @@
+SDCC ?= sdcc
+BUILD_DIR := build
+TARGET := $(BUILD_DIR)/heart_flow
+SOURCE := src/main.c
+
+.PHONY: all clean
+
+all: $(TARGET).ihx
+
+$(BUILD_DIR):
+	mkdir -p $(BUILD_DIR)
+
+$(TARGET).ihx: $(SOURCE) include/board.h | $(BUILD_DIR)
+	$(SDCC) -mmcs51 --model-small --std-c11 -Iinclude -o $@ $(SOURCE)
+
+clean:
+	rm -rf $(BUILD_DIR)

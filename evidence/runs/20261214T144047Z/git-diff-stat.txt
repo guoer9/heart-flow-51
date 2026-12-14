@@ -1,0 +1,1 @@
+No HEAD commit. Untracked paths appear in git-status.txt.

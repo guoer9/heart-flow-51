@@ -1,0 +1,1 @@
+Could not parse /Volumes/2tb/mydata/code/业务作业/周俊杰作业/单片机/firmware/build/main.rst: _mode was not found in /Volumes/2tb/mydata/code/业务作业/周俊杰作业/单片机/firmware/build/main.rst

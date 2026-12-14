@@ -1,0 +1,8 @@
+PASS
+scope=observed simulator samples, not a worst-case hardware upper bound
+sample_count=20
+max_observed_duration_us=859.000000
+max_observed_case=three_keys-1
+budget_us=1000.000000
+counts=animation:5,mode_key:5,ordinary:5,three_keys:5
+raw_logs=raw/ordinary-01.s51.log,raw/ordinary-02.s51.log,raw/ordinary-03.s51.log,raw/ordinary-04.s51.log,raw/ordinary-05.s51.log,raw/animation-01.s51.log,raw/animation-02.s51.log,raw/animation-03.s51.log,raw/animation-04.s51.log,raw/animation-05.s51.log,raw/mode_key-01.s51.log,raw/mode_key-02.s51.log,raw/mode_key-03.s51.log,raw/mode_key-04.s51.log,raw/mode_key-05.s51.log,raw/three_keys-01.s51.log,raw/three_keys-02.s51.log,raw/three_keys-03.s51.log,raw/three_keys-04.s51.log,raw/three_keys-05.s51.log

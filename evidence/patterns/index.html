@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>16颗心形 LED · 六种灯效参考</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, "PingFang SC", "Microsoft YaHei", sans-serif; background: #11151b; color: #f2eee8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(ellipse at 46% -20%, #3d1b26 0, #17191f 36rem, #11151b 72rem); }
+    main { width: min(1120px, calc(100% - 40px)); margin: auto; padding: 34px 0 52px; }
+    .topline { display: flex; justify-content: space-between; gap: 20px; align-items: center; color: #c98d94; font: 700 11px/1.4 "IBM Plex Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 18px 0 8px; font-size: clamp(28px, 4vw, 42px); line-height: 1.12; letter-spacing: -.04em; }
+    .intro { max-width: 680px; margin: 0; color: #a9a6a2; font-size: 14px; line-height: 1.7; }
+    .notice { display: flex; gap: 10px; margin-top: 21px; padding: 12px 14px; border: 1px solid #6d483e; border-radius: 9px; background: #281e1d; color: #ead3bf; font-size: 12px; line-height: 1.6; }
+    .notice strong { color: #ffb69d; white-space: nowrap; }
+    .stage { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr); gap: 15px; margin-top: 20px; }
+    .panel { border: 1px solid #30333a; border-radius: 13px; background: rgba(25, 28, 34, .94); box-shadow: 0 18px 42px #0003; }
+    .visual { min-height: 452px; padding: 20px; display: grid; place-items: center; }
+    svg { width: min(100%, 435px); overflow: visible; }
+    .heart-outline { fill: #26181c; stroke: #65434a; stroke-width: 2; }
+    .heart-glow { fill: none; stroke: #60303c; stroke-width: 21; opacity: .18; }
+    .led { fill: #352c30; stroke: #79666a; stroke-width: 2; transition: fill .12s ease, filter .12s ease, stroke .12s ease; }
+    .led.on { fill: #ff6477; stroke: #ffd2d2; filter: drop-shadow(0 0 5px #ff304f) drop-shadow(0 0 13px #df173a); }
+    .led-index { fill: #b7a8a9; font: 10px "IBM Plex Mono", monospace; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+    .led-index.on { fill: #fff7f4; font-weight: 700; }
+    .side { padding: 18px; display: flex; flex-direction: column; gap: 17px; }
+    .eyebrow { margin: 0 0 7px; color: #85838a; font: 600 10px/1.4 "IBM Plex Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
+    .current-title { display: flex; align-items: baseline; gap: 10px; }
+    .current-title h2 { margin: 0; font-size: 22px; }
+    .current-title span { color: #b37881; font: 12px "IBM Plex Mono", monospace; }
+    .readout { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .readout > div { min-width: 0; padding: 12px; border-radius: 9px; background: #13161b; border: 1px solid #2d3037; }
+    .readout strong { display: block; color: #817f86; font: 10px "IBM Plex Mono", monospace; letter-spacing: .08em; }
+    .readout output { display: block; margin-top: 7px; color: #f7eee9; font: 600 18px "IBM Plex Mono", monospace; overflow-wrap: anywhere; }
+    .lit-list { min-height: 17px; margin-top: 6px; color: #e8a1a6; font: 12px "IBM Plex Mono", monospace; }
+    .controls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    button, select { color: #eee8e3; border: 1px solid #41434a; border-radius: 8px; background: #25282f; font: 600 12px inherit; }
+    button { min-height: 38px; padding: 8px 10px; cursor: pointer; transition: background .15s ease, border-color .15s ease, transform .12s ease; }
+    button:hover { border-color: #c56a7b; background: #35252c; }
+    button:active { transform: translateY(1px); }
+    button:focus-visible, select:focus-visible { outline: 2px solid #ff8c9b; outline-offset: 2px; }
+    select { width: 100%; height: 38px; padding: 0 10px; }
+    .speed-row { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; color: #98969c; font-size: 12px; }
+    .mode-list { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .mode-button { display: flex; align-items: center; gap: 9px; text-align: left; color: #c8c4c1; background: #1a1d23; border-color: #30333a; }
+    .mode-button.active { color: #fff0ed; background: #38252b; border-color: #bd6372; }
+    .mode-number { color: #a67980; font: 11px "IBM Plex Mono", monospace; }
+    .frame-meta { display: flex; justify-content: space-between; color: #85838a; font: 11px "IBM Plex Mono", monospace; }
+    .source { margin-top: 15px; padding: 16px 18px; color: #99979c; font-size: 11px; line-height: 1.65; }
+    .source summary { cursor: pointer; color: #d0b9b7; }
+    .hashes { margin: 12px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 10px/1.6 "IBM Plex Mono", monospace; }
+    .layout-note { color: #78767d; }
+    @media (max-width: 760px) {
+      main { width: min(100% - 24px, 560px); padding-top: 23px; }
+      .topline { align-items: flex-start; }
+      .stage { grid-template-columns: 1fr; }
+      .visual { min-height: 340px; padding: 14px; }
+      .side { gap: 14px; }
+      .notice { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topline"><span>机房灯效参考 · 16 × RED LED</span><span>s51 frame capture</span></div>
+    <h1>六种心形流水灯</h1>
+    <p class="intro">按模式查看实测帧序。点选灯位可对照 L0–L15 编号、16 位 HEX 状态和当前点亮集合。</p>
+    <div class="notice"><strong>视觉参考</strong><span>帧序来自 s51 引脚采集并与固件帧表核对。动画间隔仅供课堂观看，不代表固件计时或实物记录；此页面也不是 Proteus 仿真或硬件实测。</span></div>
+    <section class="stage" aria-label="灯效演示区">
+      <div class="panel visual">
+        <svg id="heart" viewBox="0 0 320 220" role="img" aria-label="16颗红色LED按心形轮廓排列">
+          <path class="heart-glow" d="M160 188 C133 165 53 113 53 74 C53 39 78 22 105 22 C130 22 149 39 160 59 C171 39 190 22 215 22 C242 22 267 39 267 74 C267 113 187 165 160 188 Z" />
+          <path class="heart-outline" d="M160 188 C133 165 53 113 53 74 C53 39 78 22 105 22 C130 22 149 39 160 59 C171 39 190 22 215 22 C242 22 267 39 267 74 C267 113 187 165 160 188 Z" />
+          <g id="leds"></g>
+        </svg>
+      </div>
+      <div class="panel side">
+        <div><p class="eyebrow">正在查看</p><div class="current-title"><h2 id="mode-title">单灯绕心</h2><span id="mode-count">模式 01 / 06</span></div></div>
+        <div class="readout">
+          <div><strong>HEX · L15…L0</strong><output id="hex-value">0001</output></div>
+          <div><strong>当前帧</strong><output id="frame-value">01 / 16</output></div>
+        </div>
+        <div><p class="eyebrow">点亮灯号</p><div id="lit-list" class="lit-list">L0</div></div>
+        <div class="controls">
+          <button id="previous" type="button" aria-label="上一帧">← 上一帧</button>
+          <button id="toggle" type="button" aria-pressed="false">暂停</button>
+          <button id="next" type="button" aria-label="下一帧">下一帧 →</button>
+        </div>
+        <div class="speed-row"><label for="speed">视觉间隔</label><select id="speed"><option value="1000">慢 · 1.0 秒</option><option value="650" selected>中 · 0.65 秒</option><option value="350">快 · 0.35 秒</option></select></div>
+        <div id="mode-list" class="mode-list"><button class="mode-button" type="button" data-mode="0"><span class="mode-number">01</span><span>单灯绕心</span></button><button class="mode-button" type="button" data-mode="1"><span class="mode-number">02</span><span>双点并行</span></button><button class="mode-button" type="button" data-mode="2"><span class="mode-number">03</span><span>镜像汇聚</span></button><button class="mode-button" type="button" data-mode="3"><span class="mode-number">04</span><span>两侧跳跃</span></button><button class="mode-button" type="button" data-mode="4"><span class="mode-number">05</span><span>心形扩展</span></button><button class="mode-button" type="button" data-mode="5"><span class="mode-number">06</span><span>轮廓波动</span></button></div>
+        <div class="frame-meta"><span id="play-state">自动播放</span><span id="source-frame">s51 · 采集帧 01</span></div>
+      </div>
+    </section>
+    <details class="panel source">
+      <summary>采集来源、文件哈希与灯位说明</summary>
+      <p>采集时间 2026-12-14T15:27:26.615198+00:00 · /opt/homebrew/bin/s51: 0.9.9 · 12 MHz C52 指令级仿真。灯号按环形顺序编号，L0 位于心形上方凹口，L1 在右侧，L8 在下尖，L9–L15 沿左侧回到 L0。实体安装方向与灯间距请以课堂样件为准。</p>
+      <pre id="hashes" class="hashes"></pre>
+    </details>
+  </main>
+  <script>
+    const modes = [{"number":1,"name":"clockwise","label":"单灯绕心","frames":[1,2,4,8,16,32,64,128,256,512,1024,2048,4096,8192,16384,32768]},{"number":2,"name":"opposite_points","label":"双点并行","frames":[1028,2056,4112,8224,16448,32896,257,514]},{"number":3,"name":"rising_mirrors","label":"镜像汇聚","frames":[2080,4112,8200,16388,32770,1,256,640,1088]},{"number":4,"name":"alternating_lobes","label":"两侧跳跃","frames":[56,224,57344,14336,3584,14]},{"number":5,"name":"pulse","label":"心形扩展","frames":[1,32771,57359,63551,65279,63551,57359,32771]},{"number":6,"name":"falling_wave","label":"轮廓波动","frames":[49159,28700,14392,7280,3808,1984,896]}];
+    const points = [[160,66],[192,39],[226,34],[253,48],[267,75],[257,105],[235,132],[199,160],[160,188],[121,160],[85,132],[63,105],[53,75],[67,48],[94,34],[128,39]];
+    const inputHashes = {"firmware/src/effects.c":"ed117ee4a867f6073f96202c7fba9044126e299132619bf5f33c7ae6d1db6418","firmware/build/heart_flow.ihx":"a19f4afada46a3e3ca3100270a14c772466fe1da099c31dcc8dd5ae4f4460a8f","evidence/shift/runs/20261214T152726.615198Z/frames.csv":"3dd90205fa04b1d04730d1402ed6233e79a4eaaf9c6109f6c62f1290bf81bfa7","evidence/shift/runs/20261214T152726.615198Z/run.json":"33ec6a5f113bd3ffadc8eb67d8acd7625c4662f9bd0e75b2b801143456a9ca0e"};
+    const leds = document.querySelector("#leds");
+    const speed = document.querySelector("#speed");
+    const modeButtons = [...document.querySelectorAll("[data-mode]")];
+    const circles = [];
+    let modeIndex = 0;
+    let frameIndex = 0;
+    let paused = false;
+    let timer = null;
+
+    points.forEach(([x, y], index) => {
+      const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      group.setAttribute("data-led", String(index));
+      const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      circle.setAttribute("cx", x);
+      circle.setAttribute("cy", y);
+      circle.setAttribute("r", "11");
+      circle.setAttribute("class", "led");
+      const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      label.setAttribute("x", x);
+      label.setAttribute("y", y + 22);
+      label.setAttribute("class", "led-index");
+      label.textContent = `L${index}`;
+      group.append(circle, label);
+      leds.append(group);
+      circles.push({ circle, label });
+    });
+
+    function render() {
+      const mode = modes[modeIndex];
+      const mask = mode.frames[frameIndex];
+      const lit = [];
+      circles.forEach((entry, index) => {
+        const isOn = (mask & (1 << index)) !== 0;
+        entry.circle.classList.toggle("on", isOn);
+        entry.label.classList.toggle("on", isOn);
+        if (isOn) lit.push(`L${index}`);
+      });
+      document.querySelector("#mode-title").textContent = mode.label;
+      document.querySelector("#mode-count").textContent = `模式 ${String(modeIndex + 1).padStart(2, "0")} / 06`;
+      document.querySelector("#hex-value").textContent = mask.toString(16).toUpperCase().padStart(4, "0");
+      document.querySelector("#frame-value").textContent = `${String(frameIndex + 1).padStart(2, "0")} / ${String(mode.frames.length).padStart(2, "0")}`;
+      document.querySelector("#lit-list").textContent = lit.length ? lit.join("  ") : "无灯点亮";
+      document.querySelector("#source-frame").textContent = `s51 · 本模式 ${String(frameIndex + 1).padStart(2, "0")}`;
+      modeButtons.forEach((button, index) => button.classList.toggle("active", index === modeIndex));
+      document.querySelector("#heart").setAttribute("data-mask", mask.toString(16).toUpperCase().padStart(4, "0"));
+    }
+
+    function setMode(index) { modeIndex = index; frameIndex = 0; render(); }
+    function step(amount) { frameIndex = (frameIndex + amount + modes[modeIndex].frames.length) % modes[modeIndex].frames.length; render(); }
+    function restartTimer() {
+      if (timer !== null) window.clearInterval(timer);
+      timer = window.setInterval(() => { if (!paused) step(1); }, Number(speed.value));
+    }
+
+    modeButtons.forEach(button => button.addEventListener("click", () => setMode(Number(button.dataset.mode))));
+    document.querySelector("#previous").addEventListener("click", () => step(-1));
+    document.querySelector("#next").addEventListener("click", () => step(1));
+    document.querySelector("#toggle").addEventListener("click", event => {
+      paused = !paused;
+      event.currentTarget.textContent = paused ? "继续" : "暂停";
+      event.currentTarget.setAttribute("aria-pressed", String(paused));
+      document.querySelector("#play-state").textContent = paused ? "已暂停" : "自动播放";
+    });
+    speed.addEventListener("change", restartTimer);
+    document.querySelector("#hashes").textContent = Object.entries(inputHashes).map(([path, digest]) => `${digest}  ${path}`).join("\n");
+    render();
+    restartTimer();
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+set hardware vcd[0] new 0
+set hardware vcd[0] add sfr 0x90
+set hardware vcd[0] add sfr 0xa0
+set hardware vcd[0] add sfr 0xb0
+set hardware vcd[0] add sfr 0xc8
+set hardware vcd[0] output "/Volumes/2tb/mydata/code/业务作业/周俊杰作业/单片机/evidence/lcd/run-20261214T153718.150557Z/lcd-bus.vcd"
+set hardware vcd[0] start
+step 1650 ms
+state
+info hardware port[3]
+set hardware port[3] 0xfb
+info hardware port[3]
+step 25 ms
+state
+info hardware port[3]
+set hardware port[3] 0xff
+info hardware port[3]
+step 100 ms
+state
+set hardware vcd[0] stop
+quit

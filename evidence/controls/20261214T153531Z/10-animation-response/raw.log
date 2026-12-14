@@ -1,0 +1,143 @@
+uCsim, Copyright (C) 1997 Daniel Drotos.
+uCsim comes with ABSOLUTELY NO WARRANTY; for details type `show w'.
+This is free software, and you are welcome to redistribute it
+under certain conditions; type `show c' for details.
+step 1800 ms
+break 0x000118
+step 300 ms
+state
+dump iram 0x0e 0x19
+set hardware port[3] 0xfb
+step 30
+Stop at 0x0003b0: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0f 83 08 06 5f 83 13 13
+@R0 02 .  ACC= 0x13  19 .  B= 0x01
+@R1 00 .  PSW= 0x41 CY=0 AC=1 OV=0 P=1
+SP 0x2f -> 00 74 03 00 fa 05 10 02
+   DPTR= 0x0800 @DPTR= 0xe2 226 .
+0x03b0    80 f8    SJMP   0x03aa                                     
+F 0x0003b0
+Breakpoint 1 at 0x000118 (cond="")
+0x0118 F  c2 92    CLR    0x920x90 <P1>.2                            
+
+Stop at 0x000118: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0d 0c 08 00 00 10 00 00
+@R0 00 .  ACC= 0x00   0 .  B= 0x00
+@R1 01 .  PSW= 0x00 CY=0 AC=0 OV=0 P=0
+SP 0x41 -> 03 2e 41 0f 83 08 06 5f
+   DPTR= 0x0004 @DPTR= 0xaa 170 .
+0x0118 F  c2 92    CLR    0x920x90 <P1>.2                            
+F 0x000118
+CPU state= OK PC= 0x000118 frequency= 12000000 HZ
+Operation since last reset= 3245938 vclks
+Inst= 1242853 Fetch= 2439667 Read= 642461 Write= 163810
+Total time since last reset= 1.892132999934599 sec (22705596 clks)
+Time in isr = 0.426270999995531 sec (5115252 clks) 22.53%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000050
+Simulation: stopped
+Runtime: 0.202889 sec
+0x0e                      00 02 02 00 00 00 00 00 ........
+0x16                      00 00 00 13             ....
+ ms
+state
+dump iram 0x0e 0x19
+set hardware port[3] 0xff
+step 100 ms
+state
+dump iram 0x0e 0x19
+set h
+Stop at 0x000118: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0d 0c 08 00 00 10 00 00
+@R0 00 .  ACC= 0x00   0 .  B= 0x00
+@R1 01 .  PSW= 0x00 CY=0 AC=0 OV=0 P=0
+SP 0x43 -> 02 8c 01 01 41 0f 83 08
+   DPTR= 0x0404 @DPTR= 0xaf 175 .
+0x0118 F  c2 92    CLR    0x920x90 <P1>.2                            
+F 0x000118
+CPU state= OK PC= 0x000118 frequency= 12000000 HZ
+Operation since last reset= 3281773 vclks
+Inst= 1256760 Fetch= 2466550 Read= 649565 Write= 165658
+Total time since last reset= 1.913162999932874 sec (22957956 clks)
+Time in isr = 0.432446999995367 sec (5189364 clks) 22.60%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000050
+Simulation: stopped
+Runtime: 0.204716 sec
+0x0e                      01 02 02 00 00 14 00 01 ........
+0x16                      3c 0a 00 13             <...
+
+Stop at 0x0003aa: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0f 63 08 02 5f 63 23 23
+@R0 02 .  ACC= 0x23  35 #  B= 0x01
+@R1 00 .  PSW= 0x41 CY=0 AC=1 OV=0 P=1
+SP 0x2f -> 00 74 03 00 fa 05 10 02
+   DPTR= 0x0800 @DPTR= 0xe2 226 .
+0x03aa    e5 19    MOV    A,0x19                                     
+F 0x0003aa
+CPU state= OK PC= 0x0003aa frequency= 12000000 HZ
+Operation since last reset= 3452776 vclks
+Inst= 1322681 Fetch= 2594536 Read= 683770 Write= 174470
+Total time since last reset= 2.013162999927583 sec (24157956 clks)
+Time in isr = 0.458627999994672 sec (5503536 clks) 22.78%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000050
+Simulation: stopped
+Runtime: 0.212829 sec
+0x0e                      01 02 02 00 00 64 00 00 .....d..
+0x16                      00 0a 00 23             ...#
+ardware port[3] 0xf7
+step 30 ms
+state
+dump iram 0x0e 0x19
+set hardware port[3] 0xff
+step 300 ms
+sta
+Stop at 0x000118: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0d 0c 08 00 00 10 00 00
+@R0 00 .  ACC= 0x00   0 .  B= 0x00
+@R1 01 .  PSW= 0x00 CY=0 AC=0 OV=0 P=0
+SP 0x41 -> 03 2e 41 0f 63 08 02 5f
+   DPTR= 0x0808 @DPTR= 0xa8 168 .
+0x0118 F  c2 92    CLR    0x920x90 <P1>.2                            
+F 0x000118
+CPU state= OK PC= 0x000118 frequency= 12000000 HZ
+Operation since last reset= 3488793 vclks
+Inst= 1336668 Fetch= 2621580 Read= 690906 Write= 176307
+Total time since last reset= 2.034308999930529 sec (24411708 clks)
+Time in isr = 0.464787999994509 sec (5577456 clks) 22.85%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000050
+Simulation: stopped
+Runtime: 0.214692 sec
+0x0e                      01 03 03 00 00 00 00 01 ........
+0x16                      3c 0a 00 23             <..#
+
+Stop at 0x000118: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0d 0c 08 00 00 10 00 00
+@R0 00 .  ACC= 0x00   0 .  B= 0x00
+@R1 01 .  PSW= 0x00 CY=0 AC=0 OV=0 P=0
+SP 0x41 -> 03 2e 40 0f a3 08 06 5f
+   DPTR= 0x1010 @DPTR= 0x8c 140 .
+0x0118 F  c2 92    CLR    0x920x90 <P1>.2                            
+F 0x000118
+te
+dump iram 0x0e 0x19
+quit
+CPU state= OK PC= 0x000118 frequency= 12000000 HZ
+Operation since last reset= 3676972 vclks
+Inst= 1409271 Fetch= 2762441 Read= 728492 Write= 186039
+Total time since last reset= 2.144384999945865 sec (25732620 clks)
+Time in isr = 0.494060999993732 sec (5928732 clks) 23.04%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000050
+Simulation: stopped
+Runtime: 0.223424 sec
+0x0e                      01 03 04 00 00 00 00 00 ........
+0x16                      00 0a 00 24             ...$

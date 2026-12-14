@@ -1,0 +1,39 @@
+$ s51 -q -t C52 -X 12M firmware/build/heart_flow.ihx
+step 100 ms
+state
+dump sfr 0x80 0x80
+dump sfr 0x90 0x90
+dump sfr 0xb0 0xb0
+quit
+uCsim, Copyright (C) 1997 Daniel Drotos.
+uCsim comes with ABSOLUTELY NO WARRANTY; for details type `show w'.
+This is free software, and you are welcome to redistribute it
+under certain conditions; type `show c' for details.
+step 100 ms
+state
+dump sfr 0x80 0x80
+dump sfr 0x90 0x90
+dump sfr 0xb0 0xb0
+quit
+
+Stop at 0x0003ac: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0f 23 08 04 7f 23 00 00
+@R0 02 .  ACC= 0x00   0 .  B= 0x01
+@R1 00 .  PSW= 0x40 CY=0 AC=1 OV=0 P=0
+SP 0x2f -> 00 74 00 00 fa 08 10 02
+   DPTR= 0x083f @DPTR= 0xac 172 .
+0x03ac    fe       MOV    R6,A                                       
+F 0x0003ac
+CPU state= OK PC= 0x0003ac frequency= 12000000 HZ
+Operation since last reset= 187525 vclks
+Inst= 67410 Fetch= 129912 Read= 34299 Write= 23314
+Total time since last reset= 0.100000000000079 sec (1200000 clks)
+Time in isr = 0.006840000000001 sec (82080 clks) 6.84%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000045
+Simulation: stopped
+Runtime: 0.018285 sec
+0x80 P0:                  0b11111111 0xff '.' 255 ( -1)
+0x90 P1:                  0b01000001 0x41 'A'  65
+0xb0 P3:                  0b11111111 0xff '.' 255 ( -1)

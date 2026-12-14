@@ -1,0 +1,46 @@
+2026-12-14T13:29:12.905541+00:00
+$ ./tools/check_environment.sh
+SDCC version
+SDCC : mcs51/z80/z180/r2k/r2ka/r3ka/r4k/r5k/r6k/sm83/tlcs90/ez80/z80n/r800/ds390/pic16/pic14/TININative/ds400/hc08/s08/stm8/pdk13/pdk14/pdk15/mos6502/mos65c02/f8/f8l TD- 4.6.0 #16555 (Mac OS X ppc)
+published under GNU General Public License (GPL)
+Building the AT89C52 MCS-51 target
+rm -rf build
+mkdir -p build
+sdcc -mmcs51 --model-small --std-c11 -Iinclude -o build/heart_flow.ihx src/main.c
+Build artifact verified at firmware/build/heart_flow.ihx
+s51 simulator found
+exit 0
+$ s51 -q -t C52 -X 12M firmware/build/heart_flow.ihx
+uCsim, Copyright (C) 1997 Daniel Drotos.
+uCsim comes with ABSOLUTELY NO WARRANTY; for details type `show w'.
+This is free software, and you are welcome to redistribute it
+under certain conditions; type `show c' for details.
+step 100 ms
+state
+dump sfr 0x80 0x80
+dump sfr 0x90 0x90
+dump sfr 0xb0 0xb0
+quit
+
+Stop at 0x0000b6: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     00 00 00 00 00 00 00 00
+@R0 00 .  ACC= 0x00   0 .  B= 0x00
+@R1 00 .  PSW= 0x00 CY=0 AC=0 OV=0 P=0
+SP 0x09 -> 00 4c 00 00 00 00 00 00
+   DPTR= 0x0000 @DPTR= 0x83 131 .
+0x00b6    80 fe    SJMP   0x00b6                                     
+F 0x0000b6
+CPU state= OK PC= 0x0000b6 frequency= 12000000 HZ
+Operation since last reset= 100286 vclks
+Inst= 50134 Fetch= 100018 Read= 3 Write= 265
+Total time since last reset= 0.100001000000079 sec (1200012 clks)
+Time in isr = 0.000000000000000 sec (0 clks) 0.00%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000009
+Simulation: stopped
+Runtime: 0.005648 sec
+0x80 P0:                  0b00001111 0x0f '.'  15
+0x90 P1:                  0b00000000 0x00 '.'   0
+0xb0 P3:                  0b11111111 0xff '.' 255 ( -1)
+exit 0

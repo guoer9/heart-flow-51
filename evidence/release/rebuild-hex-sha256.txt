@@ -1,0 +1,5 @@
+a19f4afada46a3e3ca3100270a14c772466fe1da099c31dcc8dd5ae4f4460a8f  firmware/build/heart_flow.ihx
+$ shasum -a 256 firmware/build/heart_flow.ihx
+a19f4afada46a3e3ca3100270a14c772466fe1da099c31dcc8dd5ae4f4460a8f  firmware/build/heart_flow.ihx
+expected_baseline_sha256=a19f4afada46a3e3ca3100270a14c772466fe1da099c31dcc8dd5ae4f4460a8f
+baseline_hash=PASS

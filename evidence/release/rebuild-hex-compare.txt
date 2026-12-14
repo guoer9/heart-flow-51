@@ -1,0 +1,2 @@
+$ cmp -s firmware/build/heart_flow.ihx evidence/release/heart_flow.hex
+byte_for_byte_compare=PASS

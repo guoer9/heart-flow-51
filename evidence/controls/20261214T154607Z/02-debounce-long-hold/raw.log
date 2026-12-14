@@ -1,0 +1,126 @@
+uCsim, Copyright (C) 1997 Daniel Drotos.
+uCsim comes with ABSOLUTELY NO WARRANTY; for details type `show w'.
+This is free software, and you are welcome to redistribute it
+under certain conditions; type `show c' for details.
+step 100 ms
+break sfr w 0xb0
+dump iram 0x0e 0x19
+set hardware port[3] 0xfb
+step 100 ms
+state
+info h
+Stop at 0x0003ac: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0f 23 08 04 7f 23 00 00
+@R0 02 .  ACC= 0x00   0 .  B= 0x01
+@R1 00 .  PSW= 0x40 CY=0 AC=1 OV=0 P=0
+SP 0x2f -> 00 74 00 00 fa 08 10 02
+   DPTR= 0x083f @DPTR= 0xac 172 .
+0x03ac    fe       MOV    R6,A                                       
+F 0x0003ac
+0x0e                      00 02 00 be 05 00 00 00 ........
+0x16                      00 00 00 00             ....
+
+Stop at 0x000195: (112) Event break
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0d 0c 08 04 01 01 ff 01
+@R0 00 .  ACC= 0x01   1 .  B= 0x01
+@R1 01 .  PSW= 0x01 CY=0 AC=0 OV=0 P=1
+SP 0x45 -> 01 fe 01 00 00 01 40 0f
+   DPTR= 0x0801 @DPTR= 0xf6 246 .
+0x0195    22       RET                                               
+F 0x000195
+Event `write' at sfr[0xb0]
+CPU state= OK PC= 0x000195 frequency= 12000000 HZ
+Operation since last reset= 222897 vclks
+Inst= 81037 Fetch= 156728 Read= 41312 Write= 24857
+Total time since last reset= 0.120787000000100 sec (1449444 clks)
+Time in isr = 0.011747999999998 sec (140976 clks) 9.73%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000045
+Simulation: stopped
+Runtime: 0.011182 sec
+ardware port[3]
+dump iram 0x0e 0x19
+step 100 ms
+state
+info hardware port[3]
+dump iram 0x0e 0x19
+setport[3]
+P3    01111111 0x7f 127 . (Value in SFR register)
+Pin3  11111011 0xfb 251 . (Output of outside circuits)
+Port3 01111111 0x7f 127 . (Value on the port pins)
+Configuration memory of port
+0x00 00000001 . Turn/get on/off state (bool, RW)
+0x01 000000fb . Outside value of port pins (int, RW)
+0x02 0000007b { Value of the port (int, RO)
+0x03 0000007f . Value of output register (int, RW)
+0x0e                      00 02 00 aa 05 00 00 01 ........
+0x16                      3c 0a 00 00             <...
+
+Stop at 0x000175: (112) Event break
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0d 0c 08 06 00 00 ff 00
+@R0 00 .  ACC= 0x01   1 .  B= 0x01
+@R1 01 .  PSW= 0x01 CY=0 AC=0 OV=0 P=1
+SP 0x45 -> 01 fe 00 00 00 00 41 0f
+   DPTR= 0x0800 @DPTR= 0xe2 226 .
+0x0175    75 15 02 MOV    0x15,#0x02                                 
+F 0x000175
+Event `write' at sfr[0xb0]
+CPU state= OK PC= 0x000175 frequency= 12000000 HZ
+Operation since last reset= 330130 vclks
+Inst= 119513 Fetch= 230039 Read= 62920 Write= 37171
+Total time since last reset= 0.180821000000160 sec (2169852 clks)
+Time in isr = 0.027839000000007 sec (334068 clks) 15.40%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000052
+Simulation: stopped
+Runtime: 0.016411 sec
+port[3]
+P3    11111111 0xff 255 . (Value in SFR register)
+Pin3  11111011 0xfb 251 . (Output of outside circuits)
+Port3 11111111 0xff 255 . (Value on the port pins)
+Configuration memory of port
+0x00 00000001 . Turn/get on/off state (bool, RW)
+0x01 000000fb . Outside value of port pins (int, RW)
+0x02 000000fb . Value of the port (int, RO)
+0x03 000000ff . Value of output register (int, RW)
+0x0e                      01 02 00 00 00 3b 00 01 .....;..
+0x16                      00 0a 00 23             ...#
+ hardware port[3] 0xff
+step 100 ms
+state
+info hardware port[3]
+dump iram 0x0e 0x19
+quit
+
+Stop at 0x0001cb: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     09 08 08 06 5f 83 23 00
+@R0 00 .  ACC= 0x01   1 .  B= 0x01
+@R1 01 .  PSW= 0x01 CY=0 AC=0 OV=0 P=1
+SP 0x3f -> 41 0f 83 08 06 5f 83 23
+   DPTR= 0x0800 @DPTR= 0xe2 226 .
+0x01cb    75 82 0a MOV    0x82 <DPL>,#0x0a                           
+F 0x0001cb
+CPU state= OK PC= 0x0001cb frequency= 12000000 HZ
+Operation since last reset= 500628 vclks
+Inst= 185536 Fetch= 358469 Read= 96979 Write= 45180
+Total time since last reset= 0.280820999999406 sec (3369852 clks)
+Time in isr = 0.053923000000033 sec (647076 clks) 19.20%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000052
+Simulation: stopped
+Runtime: 0.024192 sec
+port[3]
+P3    11111111 0xff 255 . (Value in SFR register)
+Pin3  11111111 0xff 255 . (Output of outside circuits)
+Port3 11111111 0xff 255 . (Value on the port pins)
+Configuration memory of port
+0x00 00000001 . Turn/get on/off state (bool, RW)
+0x01 000000ff . Outside value of port pins (int, RW)
+0x02 000000ff . Value of the port (int, RO)
+0x03 000000ff . Value of output register (int, RW)
+0x0e                      01 02 00 00 00 9f 00 00 ........
+0x16                      00 0a 00 23             ...#

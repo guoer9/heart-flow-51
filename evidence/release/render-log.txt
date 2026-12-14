@@ -1,0 +1,10 @@
+status=PASS
+generated_utc=2026-12-14T15:48:01Z
+python=/Volumes/2tb/opt/anaconda3/bin/python3
+playwright_package=/Volumes/2tb/opt/anaconda3/lib/python3.13/site-packages/playwright/__init__.py
+chrome=Google Chrome 158.0.8127.108
+html=evidence.html
+screenshots=build-and-version.png,effects-test.png,p3-7-sampling.png
+source_files=rebuild-tool-versions.txt,rebuild-build.log,rebuild-effects.log,s51-commands.txt,rebuild-s51-pulses.txt,rebuild-s51.log
+scope=s51 instruction-level simulation only
+command=/Volumes/2tb/opt/anaconda3/bin/python3 render_evidence.py

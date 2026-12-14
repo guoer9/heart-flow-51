@@ -1,0 +1,4 @@
+overall=BLOCKED
+reason=AttributeError: module 'playwright' has no attribute '__version__'
+run_id=run-20261214T153640.359421Z
+evidence=evidence/lcd/run-20261214T153640.359421Z

@@ -1,0 +1,8 @@
+$ python3 tarfile archive entry and path-safety check
+$ tar -xzf source-snapshot.tar.gz into an isolated temporary directory
+$ shasum -a 256 -c SNAPSHOT_SOURCE_SHA256.txt
+$ make -C firmware all
+$ ./tools/test_effects.sh
+$ s51 -q -t C52 -X 12M firmware/build/heart_flow.ihx < evidence/release/s51-commands.txt
+$ cmp -s firmware/build/heart_flow.ihx evidence/release/heart_flow.hex
+$ shasum -a 256 -c evidence/release/hex-sha256.txt

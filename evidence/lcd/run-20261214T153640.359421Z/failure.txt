@@ -1,0 +1,1 @@
+AttributeError: module 'playwright' has no attribute '__version__'

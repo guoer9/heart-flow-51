@@ -1,0 +1,35 @@
+# 机房离线材料收尾记录
+
+记录时间：2026-12-15T00:37:56+08:00（Asia/Shanghai） / 2026-12-14T16:37:56+00:00（UTC）
+
+## 本次打包与验证
+
+- `python3 tools/pack_lab.py`：通过，重建 `dist/HeartFlow51.zip`。
+- `python3 tools/pack_lab.py --validate dist/HeartFlow51.zip`：通过。
+- 独立逐文件核验：安全解压后逐字节比较报告 Markdown、DOCX、字数排版记录及 `build_report.py`；全部一致。DOCX 含 1 张 LCD 总线截图（`word/media/image1.png`），正文计数记录为 3711 个汉字。
+- 根目录 `START.html`、`heart_flow.hex`、`SHA256SUMS.txt`、`留证目录说明.txt` 均在位；单独核对 `SHA256SUMS.txt` 中 577 个条目，全部匹配。
+- 对包根目录 `START.html` 执行动态链接路径等价解析：`./evidence/patterns/index.html` 与 `./hardware/schematic.pdf` 均解析到包内现存文件。
+
+## SHA-256
+
+- `dist/HeartFlow51.zip`：`01b96dd521106ad71be81fc0065cb7f0bbf196a400688588211a47cddc2d9dc2`
+- `report/课程报告阶段稿.md`：`8c46c000fc48fd09b8880fd2a08f4579788ef50e82a605daa50cde5fdc0c9c61`
+- `report/课程报告阶段稿.docx`：`a08ceb631942dac9801b398a3ef91b7078f2569628d94388193368a1af5e14c3`
+- `report/字数与排版检查.md`：`78788f5953efdcfa871da0448982c9862fa9076a1ee2aa488396d7d55fe81609`
+- `report/build_report.py`：`048df789f3c4e53293957229728e00aa1137084c3e98df94c6ec976e0ca18782`
+- `evidence/release/heart_flow.hex`：`a19f4afada46a3e3ca3100270a14c772466fe1da099c31dcc8dd5ae4f4460a8f`
+
+## 证据边界与待机房项目
+
+- `s51` 记录仅为 C52、12 MHz 指令级仿真证据。灯态解码及开发机记录按各自的接线约定和证据来源解释。
+- Proteus 整机外围联合仿真仍待机房验收，当前记录不表示 Proteus 已通过。
+- 实物接线、上电运行、信号与电压测量、现场截图及验收 CSV 填写仍待完成。当前没有实物通过结论。
+
+## 本次验证命令
+
+```sh
+python3 tools/pack_lab.py
+python3 tools/pack_lab.py --validate dist/HeartFlow51.zip
+```
+
+另以 Python 标准库对 ZIP 临时解包，独立完成报告字节比对、DOCX 媒体计数、字数记录、根目录项目、START 动态链接目标及 577 条 SHA-256 清单逐文件核验，全部通过。

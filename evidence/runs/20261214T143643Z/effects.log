@@ -1,0 +1,2 @@
+$ ./tools/test_effects.sh
+PASS effects: six distinct patterns, valid frames, minimum-distance transitions

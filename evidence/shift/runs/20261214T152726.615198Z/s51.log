@@ -1,0 +1,211 @@
+uCsim 0.9.9, Copyright (C) 1997 Daniel Drotos.
+uCsim comes with ABSOLUTELY NO WARRANTY; for details type `show w'.
+This is free software, and you are welcome to redistribute it
+under certain conditions; type `show c' for details.
+set hw vcd add port_1_cfg 2 3 0
+set hw vcd add port_3_cfg 2 2
+set hw vcd output "pins.vcd"
+set hw vcd start
+info hw vcd
+step 4500 ms
+set hw port[3] 0xfb
+step 55 ms
+set hw port[3] 0xff
+step 1500 ms
+set hw port[3] 0xfb
+step 55 ms
+set hw port[3] 0xff
+step 1660 ms
+set hw port[3] 0xfb
+step 55 ms
+set hw port[3] 0xff
+step 1180 ms
+set hw port[3] 0xfb
+step 55 ms
+set hw port[3] 0xff
+step 1500 ms
+set hw port[3] 0xfb
+step 55 ms
+set hw port[3] 0xff
+step 1340 ms
+set hw port[3] 0xfb
+step 55 ms
+set hw port[3] 0xff
+step 2780 ms
+set hw vcd stop
+quit
+vcd[0] value change dump
+  Modul:      ucsim_vcd_0
+  Started:    YES
+  Paused:     no
+  File:       pins.vcd
+  Mode:       output
+  Time scale: 1 ps
+  Start time: 0.000000000000000 s
+  Last event: 0.000000000000000 s
+  Pause time: 
+  Simul time: 0.000000000000000 s
+  Variables:
+    Address           Symbol
+    port_1_cfg[0x2][3:0] port1_value[3:0]
+    port_3_cfg[0x2].2    port3_value.2
+Configuration memory of vcd
+0x00 00000000 . Turn ticking of this peripheral on/off (bool, RW)
+Loading from ../../../../firmware/build/heart_flow.ihx
+2238 words read from ../../../../firmware/build/heart_flow.ihx
+
+Stop at 0x0001ae: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0f 83 08 06 5f 83 13 13
+@R0 02 .  ACC= 0x13  19 .  B= 0x01
+@R1 00 .  PSW= 0x41 CY=0 AC=1 OV=0 P=1
+SP 0x3d -> 83 08 06 5f 83 13 13 08
+   DPTR= 0x0800 @DPTR= 0x40  64 @
+0x01ae    c0 00    PUSH   0x00 <R0>                                  
+F 0x0001ae
+Simulated 54000000 ticks (4.500e+00 sec)
+Host usage: 0.350536 sec, rate=12.837488
+
+Stop at 0x0003aa: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0f 63 08 02 5f 63 23 23
+@R0 02 .  ACC= 0x23  35 #  B= 0x01
+@R1 00 .  PSW= 0x41 CY=0 AC=1 OV=0 P=1
+SP 0x2f -> 00 74 03 00 fa 05 10 02
+   DPTR= 0x0800 @DPTR= 0x40  64 @
+0x03aa    e5 19    MOV    A,0x19                                     
+F 0x0003aa
+Simulated 660000 ticks (5.500e-02 sec)
+Host usage: 0.005297 sec, rate=10.383342
+
+Stop at 0x0003b0: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0f 63 08 02 5f 63 23 23
+@R0 02 .  ACC= 0x23  35 #  B= 0x01
+@R1 00 .  PSW= 0x41 CY=0 AC=1 OV=0 P=1
+SP 0x2f -> 00 74 03 00 fa 05 10 02
+   DPTR= 0x0800 @DPTR= 0x40  64 @
+0x03b0    80 f8    SJMP   0x03aa                                     
+F 0x0003b0
+Simulated 18000012 ticks (1.500e+00 sec)
+Host usage: 0.117648 sec, rate=12.749919
+
+Stop at 0x0003ac: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0f 83 08 02 5f 83 33 33
+@R0 02 .  ACC= 0x33  51 3  B= 0x01
+@R1 00 .  PSW= 0x40 CY=0 AC=1 OV=0 P=0
+SP 0x2f -> 00 74 03 00 fa 05 10 02
+   DPTR= 0x0800 @DPTR= 0x40  64 @
+0x03ac    fe       MOV    R6,A                                       
+F 0x0003ac
+Simulated 660000 ticks (5.500e-02 sec)
+Host usage: 0.004548 sec, rate=12.093034
+
+Stop at 0x0003aa: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0f 83 08 02 5f 83 33 33
+@R0 02 .  ACC= 0x33  51 3  B= 0x01
+@R1 00 .  PSW= 0x40 CY=0 AC=1 OV=0 P=0
+SP 0x2f -> 00 74 03 00 fa 05 10 02
+   DPTR= 0x0800 @DPTR= 0x40  64 @
+0x03aa    e5 19    MOV    A,0x19                                     
+F 0x0003aa
+Simulated 19920000 ticks (1.660e+00 sec)
+Host usage: 0.128121 sec, rate=12.956512
+
+Stop at 0x0003b0: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0f a3 08 02 5f a3 43 43
+@R0 02 .  ACC= 0x43  67 C  B= 0x01
+@R1 00 .  PSW= 0x41 CY=0 AC=1 OV=0 P=1
+SP 0x2f -> 00 74 03 00 fa 05 10 02
+   DPTR= 0x0800 @DPTR= 0x40  64 @
+0x03b0    80 f8    SJMP   0x03aa                                     
+F 0x0003b0
+Simulated 660012 ticks (5.500e-02 sec)
+Host usage: 0.004471 sec, rate=12.301547
+
+Stop at 0x0003ac: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0f a3 08 02 5f a3 43 43
+@R0 02 .  ACC= 0x43  67 C  B= 0x01
+@R1 00 .  PSW= 0x41 CY=0 AC=1 OV=0 P=1
+SP 0x2f -> 00 74 03 00 fa 05 10 02
+   DPTR= 0x0800 @DPTR= 0x40  64 @
+0x03ac    fe       MOV    R6,A                                       
+F 0x0003ac
+Simulated 14160000 ticks (1.180e+00 sec)
+Host usage: 0.090733 sec, rate=13.005218
+
+Stop at 0x0003b0: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0f c3 08 02 5f c3 53 53
+@R0 02 .  ACC= 0x53  83 S  B= 0x01
+@R1 00 .  PSW= 0x40 CY=0 AC=1 OV=0 P=0
+SP 0x2f -> 00 74 03 00 fa 05 10 02
+   DPTR= 0x0800 @DPTR= 0x40  64 @
+0x03b0    80 f8    SJMP   0x03aa                                     
+F 0x0003b0
+Simulated 660000 ticks (5.500e-02 sec)
+Host usage: 0.004706 sec, rate=11.687441
+
+Stop at 0x0003b0: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0f c3 08 02 5f c3 53 53
+@R0 02 .  ACC= 0x53  83 S  B= 0x01
+@R1 00 .  PSW= 0x40 CY=0 AC=1 OV=0 P=0
+SP 0x2f -> 00 74 03 00 fa 05 10 02
+   DPTR= 0x0800 @DPTR= 0x40  64 @
+0x03b0    80 f8    SJMP   0x03aa                                     
+F 0x0003b0
+Simulated 18000012 ticks (1.500e+00 sec)
+Host usage: 0.116348 sec, rate=12.892363
+
+Stop at 0x0003ac: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0f e3 08 02 5f e3 63 63
+@R0 02 .  ACC= 0x63  99 c  B= 0x01
+@R1 00 .  PSW= 0x40 CY=0 AC=1 OV=0 P=0
+SP 0x2f -> 00 74 03 00 fa 05 10 02
+   DPTR= 0x0800 @DPTR= 0x40  64 @
+0x03ac    fe       MOV    R6,A                                       
+F 0x0003ac
+Simulated 660000 ticks (5.500e-02 sec)
+Host usage: 0.004811 sec, rate=11.432019
+
+Stop at 0x0003b0: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0f e3 08 02 5f e3 63 63
+@R0 02 .  ACC= 0x63  99 c  B= 0x01
+@R1 00 .  PSW= 0x40 CY=0 AC=1 OV=0 P=0
+SP 0x2f -> 00 74 03 00 fa 05 10 02
+   DPTR= 0x0800 @DPTR= 0x40  64 @
+0x03b0    80 f8    SJMP   0x03aa                                     
+F 0x0003b0
+Simulated 16080000 ticks (1.340e+00 sec)
+Host usage: 0.104444 sec, rate=12.829839
+
+Stop at 0x0003aa: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0f 43 08 02 5f 43 13 13
+@R0 02 .  ACC= 0x13  19 .  B= 0x01
+@R1 00 .  PSW= 0x41 CY=0 AC=1 OV=0 P=1
+SP 0x2f -> 00 74 03 00 fa 05 10 02
+   DPTR= 0x0800 @DPTR= 0x40  64 @
+0x03aa    e5 19    MOV    A,0x19                                     
+F 0x0003aa
+Simulated 660012 ticks (5.500e-02 sec)
+Host usage: 0.004713 sec, rate=11.669917
+
+Stop at 0x0003ac: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0f 43 08 02 5f 43 13 13
+@R0 02 .  ACC= 0x13  19 .  B= 0x01
+@R1 00 .  PSW= 0x41 CY=0 AC=1 OV=0 P=1
+SP 0x2f -> 00 74 03 00 fa 05 10 02
+   DPTR= 0x0800 @DPTR= 0x40  64 @
+0x03ac    fe       MOV    R6,A                                       
+F 0x0003ac
+Simulated 33360000 ticks (2.780e+00 sec)
+Host usage: 0.218242 sec, rate=12.738143

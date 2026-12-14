@@ -1,0 +1,12 @@
+hex_sha256=a19f4afada46a3e3ca3100270a14c772466fe1da099c31dcc8dd5ae4f4460a8f
+expected_hex_sha256=a19f4afada46a3e3ca3100270a14c772466fe1da099c31dcc8dd5ae4f4460a8f
+main_rst_sha256=f1ab088f6455ccf995672a88fc2966810d0ef6ff716a85cb9e00cc4659aa026c
+s51=/opt/homebrew/bin/s51
+s51_version=/opt/homebrew/bin/s51: 0.9.9
+s51_command=/opt/homebrew/bin/s51 -q -t C52 -X 12M /Volumes/2tb/mydata/code/业务作业/周俊杰作业/单片机/firmware/build/heart_flow.ihx
+frequency_hz=12000000
+cwd=/Volumes/2tb/mydata/code/业务作业/周俊杰作业/单片机
+build_invoked=no
+timing_source=simulated clocks from s51 state output
+host_uptime=23:42  up 23:38, 1 user, load averages: 5.03 10.19 11.58
+host_logical_cpu=10,10

@@ -1,0 +1,32 @@
+{
+  "timestamp_utc": "2026-12-14T15:35:31Z",
+  "hex_path": "/Volumes/2tb/mydata/code/业务作业/周俊杰作业/单片机/firmware/build/heart_flow.ihx",
+  "hex_sha256": "a19f4afada46a3e3ca3100270a14c772466fe1da099c31dcc8dd5ae4f4460a8f",
+  "expected_hex_sha256": "a19f4afada46a3e3ca3100270a14c772466fe1da099c31dcc8dd5ae4f4460a8f",
+  "build_performed": false,
+  "simulator": "s51",
+  "cpu": "C52",
+  "frequency": "12 MHz",
+  "layout": {
+    "mode": 14,
+    "speed": 15,
+    "frame": 16,
+    "welcome_left": 17,
+    "frame_elapsed": 19,
+    "lcd_state": 25,
+    "latch_break": 280,
+    "latch_setb": 278
+  },
+  "input_hashes": {
+    "/Volumes/2tb/mydata/code/业务作业/周俊杰作业/单片机/firmware/build/heart_flow.ihx": "a19f4afada46a3e3ca3100270a14c772466fe1da099c31dcc8dd5ae4f4460a8f",
+    "/Volumes/2tb/mydata/code/业务作业/周俊杰作业/单片机/firmware/src/main.c": "9a2b69dc65a3e2ed77873ff1b81b3b6e417b02747ea4b4199db149f7dc843e82",
+    "/Volumes/2tb/mydata/code/业务作业/周俊杰作业/单片机/firmware/include/board.h": "eb5488b0b1b8dbe3fa999276390ae003d66d3b5467e064a3008631f8bdd4afaa",
+    "/Volumes/2tb/mydata/code/业务作业/周俊杰作业/单片机/firmware/src/effects.c": "ed117ee4a867f6073f96202c7fba9044126e299132619bf5f33c7ae6d1db6418",
+    "/Volumes/2tb/mydata/code/业务作业/周俊杰作业/单片机/firmware/include/effects.h": "d10ce95303389dfec4aa36583bdbc60455b896ccc4f94bd6425f8959f3c2dd7b",
+    "/Volumes/2tb/mydata/code/业务作业/周俊杰作业/单片机/firmware/build/main.rst": "f1ab088f6455ccf995672a88fc2966810d0ef6ff716a85cb9e00cc4659aa026c",
+    "/Volumes/2tb/mydata/code/业务作业/周俊杰作业/单片机/firmware/build/heart_flow.map": "2c6970b9b6ac8053b88a36e9e3b79ed385174472d4802ef5f8a151ad439fb3d5",
+    "/Volumes/2tb/mydata/code/业务作业/周俊杰作业/单片机/firmware/build/main.lst": "ee7b365e4f17d51ddcbd0c4315b5c70c8797dc03d34134ba6a09b6a3a9921086",
+    "/Volumes/2tb/mydata/code/业务作业/周俊杰作业/单片机/evidence/runs/20261214T144047Z/summary.txt": "8cddd6f14a2f4f1a9311bf3ef0f7049f5d9b88c6516f1d4c117c5588f200ee40",
+    "/Volumes/2tb/mydata/code/业务作业/周俊杰作业/单片机/evidence/runs/20261214T144047Z/s51-pulses.txt": "ae9e2fbab178093f2f97ce1380074f9897a4f69c0e5520e16f878bc669fe1179"
+  }
+}

@@ -1,0 +1,4 @@
+Python 3.13.5
+/opt/homebrew/bin/s51: 0.9.9
+Platform macOS-26.5-arm64-arm-64bit-Mach-O
+Architecture arm64

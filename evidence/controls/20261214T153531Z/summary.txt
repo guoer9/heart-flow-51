@@ -1,0 +1,7 @@
+overall=ISSUES
+hex_sha256=a19f4afada46a3e3ca3100270a14c772466fe1da099c31dcc8dd5ae4f4460a8f
+case_count=12
+pass_count=9
+issues_count=3
+evidence_dir=/Volumes/2tb/mydata/code/业务作业/周俊杰作业/单片机/evidence/controls/20261214T153531Z
+simulator_scope=s51 C52 12 MHz instruction-level simulation only

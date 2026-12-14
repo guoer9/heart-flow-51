@@ -1,0 +1,36 @@
+{
+  "case": "debounce-long-hold",
+  "timestamp_utc": "2026-12-14T15:35:31Z",
+  "hex_sha256": "a19f4afada46a3e3ca3100270a14c772466fe1da099c31dcc8dd5ae4f4460a8f",
+  "method": "Inject active-low P3.2, keep it low across multiple 1 ms ISR samples, release it, and observe P3.7 write events plus linked IRAM state.",
+  "conditions": "C52 model at 12 MHz, 100 ms held input, release followed by 100 ms observation, P3.7 write breakpoint.",
+  "sample_count": 1,
+  "criterion": "Exactly one accepted mode event, mode 1 after the hold, and exactly one P3.7 low transition.",
+  "status": "ISSUES",
+  "summary": "The held key did not match the expected single accepted event and single buzzer pulse.",
+  "measurements": {
+    "mode_samples": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "p3_events": [
+      {
+        "time_ms": 120.7870000001,
+        "p3": 127,
+        "p3_7": 0
+      },
+      {
+        "time_ms": 180.82100000015998,
+        "p3": 255,
+        "p3_7": 1
+      }
+    ],
+    "low_p3_7_event_count": 1,
+    "returncode": 0
+  },
+  "raw_commands": "commands.txt",
+  "raw_log": "raw.log",
+  "runner_status": "runner-status.txt"
+}

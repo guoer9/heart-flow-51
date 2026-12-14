@@ -1,0 +1,180 @@
+uCsim, Copyright (C) 1997 Daniel Drotos.
+uCsim comes with ABSOLUTELY NO WARRANTY; for details type `show w'.
+This is free software, and you are welcome to redistribute it
+under certain conditions; type `show c' for details.
+step 100 ms
+dump iram 0x0e 0x19
+set hardware port[3] 0xf7
+step 30 ms
+dump iram 0x0e 0x19
+set hardwa
+Stop at 0x0003ac: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0f 23 08 04 7f 23 00 00
+@R0 02 .  ACC= 0x00   0 .  B= 0x01
+@R1 00 .  PSW= 0x40 CY=0 AC=1 OV=0 P=0
+SP 0x2f -> 00 74 00 00 fa 08 10 02
+   DPTR= 0x083f @DPTR= 0xac 172 .
+0x03ac    fe       MOV    R6,A                                       
+F 0x0003ac
+0x0e                      00 02 00 be 05 00 00 00 ........
+0x16                      00 00 00 00             ....
+
+Stop at 0x0004d1: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0f 23 08 04 7f 27 40 04
+@R0 03 .  ACC= 0x40  64 @  B= 0x01
+@R1 00 .  PSW= 0x81 CY=1 AC=0 OV=0 P=1
+SP 0x35 -> 05 ad 01 03 c2 14 00 74
+   DPTR= 0x0800 @DPTR= 0xe2 226 .
+0x04d1    40 e8    JC     0x04bb                                     
+F 0x0004d1
+0x0e                      00 03 00 00 00 09 00 01 ........
+0x16                      33 0a 00 14             3...
+re port[3] 0xff
+step 30 ms
+step 1800 ms
+break 0x000118
+step 500 ms
+state
+dump iram 0x0e 0x19
+step 5
+Stop at 0x0003ad: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0f a3 08 06 5f a3 14 14
+@R0 03 .  ACC= 0x14  20 .  B= 0x01
+@R1 00 .  PSW= 0x40 CY=0 AC=1 OV=0 P=0
+SP 0x2f -> 00 74 04 00 fa 05 10 02
+   DPTR= 0x0800 @DPTR= 0xe2 226 .
+0x03ad    b5 07 02 CJNE   A,0x07 <R7>,0x03b2                         
+F 0x0003ad
+
+Stop at 0x0003b0: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0f a3 08 06 5f a3 14 14
+@R0 03 .  ACC= 0x14  20 .  B= 0x01
+@R1 00 .  PSW= 0x40 CY=0 AC=1 OV=0 P=0
+SP 0x2f -> 00 74 04 00 fa 05 10 02
+   DPTR= 0x0800 @DPTR= 0xe2 226 .
+0x03b0    80 f8    SJMP   0x03aa                                     
+F 0x0003b0
+Breakpoint 1 at 0x000118 (cond="")
+0x0118 F  c2 92    CLR    0x920x90 <P1>.2                            
+
+Stop at 0x000118: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0d 0c 08 00 00 10 00 00
+@R0 00 .  ACC= 0x00   0 .  B= 0x00
+@R1 01 .  PSW= 0x00 CY=0 AC=0 OV=0 P=0
+SP 0x41 -> 03 2e 40 0f a3 08 06 5f
+   DPTR= 0x0002 @DPTR= 0x5d  93 ]
+0x0118 F  c2 92    CLR    0x920x90 <P1>.2                            
+F 0x000118
+CPU state= OK PC= 0x000118 frequency= 12000000 HZ
+Operation since last reset= 3420945 vclks
+Inst= 1316708 Fetch= 2557056 Read= 679588 Write= 184301
+Total time since last reset= 1.993233999926391 sec (23918808 clks)
+Time in isr = 0.507426999993804 sec (6089124 clks) 25.46%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000050
+Simulation: stopped
+Runtime: 0.162873 sec
+0x0e                      00 03 01 00 00 00 00 00 ........
+0x16                      00 0a 00 14             ....
+00 ms
+state
+dump iram 0x0e 0x19
+step 500 ms
+state
+dump iram 0x0e 0x19
+step 500 ms
+state
+dump iram 0
+Stop at 0x000118: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0d 0c 08 00 00 10 00 00
+@R0 00 .  ACC= 0x00   0 .  B= 0x00
+@R1 01 .  PSW= 0x00 CY=0 AC=0 OV=0 P=0
+SP 0x41 -> 03 2e 40 0f a3 08 06 5f
+   DPTR= 0x0004 @DPTR= 0xaa 170 .
+0x0118 F  c2 92    CLR    0x920x90 <P1>.2                            
+F 0x000118
+CPU state= OK PC= 0x000118 frequency= 12000000 HZ
+Operation since last reset= 3608726 vclks
+Inst= 1389444 Fetch= 2698430 Read= 717052 Write= 193244
+Total time since last reset= 2.103344999940234 sec (25240140 clks)
+Time in isr = 0.536574999994630 sec (6438900 clks) 25.51%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000050
+Simulation: stopped
+Runtime: 0.171521 sec
+0x0e                      00 03 02 00 00 00 00 00 ........
+0x16                      00 0a 00 14             ....
+
+Stop at 0x000118: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0d 0c 08 00 00 10 00 00
+@R0 00 .  ACC= 0x00   0 .  B= 0x00
+@R1 01 .  PSW= 0x00 CY=0 AC=0 OV=0 P=0
+SP 0x41 -> 03 2e 40 0f a3 08 06 5f
+   DPTR= 0x0008 @DPTR= 0xe6 230 .
+0x0118 F  c2 92    CLR    0x920x90 <P1>.2                            
+F 0x000118
+CPU state= OK PC= 0x000118 frequency= 12000000 HZ
+Operation since last reset= 3796508 vclks
+Inst= 1462180 Fetch= 2839804 Read= 754517 Write= 202187
+Total time since last reset= 2.213454999955575 sec (26561460 clks)
+Time in isr = 0.565722999995455 sec (6788676 clks) 25.56%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000050
+Simulation: stopped
+Runtime: 0.180073 sec
+0x0e                      00 03 03 00 00 00 00 00 ........
+0x16                      00 0a 00 14             ....
+
+Stop at 0x000118: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0d 0c 08 00 00 10 00 00
+@R0 00 .  ACC= 0x00   0 .  B= 0x00
+@R1 01 .  PSW= 0x00 CY=0 AC=0 OV=0 P=0
+SP 0x41 -> 03 2e 40 0f a3 08 06 5f
+   DPTR= 0x0010 @DPTR= 0x81 129 .
+0x0118 F  c2 92    CLR    0x920x90 <P1>.2                            
+F 0x000118
+CPU state= OK PC= 0x000118 frequency= 12000000 HZ
+Operation since last reset= 3984287 vclks
+Inst= 1534915 Fetch= 2981176 Read= 791981 Write= 211130
+Total time since last reset= 2.323563999970916 sec (27882768 clks)
+Time in isr = 0.594870999996281 sec (7138452 clks) 25.60%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000050
+Simulation: stopped
+Runtime: 0.188639 sec
+x0e 0x19
+step 500 ms
+state
+dump iram 0x0e 0x19
+quit
+0x0e                      00 03 04 00 00 00 00 00 ........
+0x16                      00 0a 00 14             ....
+
+Stop at 0x000118: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0d 0c 08 00 00 10 00 00
+@R0 00 .  ACC= 0x00   0 .  B= 0x00
+@R1 01 .  PSW= 0x00 CY=0 AC=0 OV=0 P=0
+SP 0x41 -> 03 2e 40 0f a3 08 06 5f
+   DPTR= 0x0020 @DPTR= 0x22  34 "
+0x0118 F  c2 92    CLR    0x920x90 <P1>.2                            
+F 0x000118
+CPU state= OK PC= 0x000118 frequency= 12000000 HZ
+Operation since last reset= 4172068 vclks
+Inst= 1607651 Fetch= 3122550 Read= 829445 Write= 220073
+Total time since last reset= 2.433674999986258 sec (29204100 clks)
+Time in isr = 0.624018999997107 sec (7488228 clks) 25.64%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000050
+Simulation: stopped
+Runtime: 0.197300 sec
+0x0e                      00 03 05 00 00 00 00 00 ........
+0x16                      00 0a 00 14             ....

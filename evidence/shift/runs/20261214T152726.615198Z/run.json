@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-12-14T15:27:26.615198+00:00",
+  "finished_utc": "2026-12-14T15:27:27.839765+00:00",
+  "cwd": "/Volumes/2tb/mydata/code/业务作业/周俊杰作业/单片机/evidence/shift/runs/20261214T152726.615198Z",
+  "command": "/opt/homebrew/bin/s51 -b -R 1 -t C52 -X 12M -c - ../../../../firmware/build/heart_flow.ihx < commands.s51 > s51.log 2>&1",
+  "s51_version": "/opt/homebrew/bin/s51: 0.9.9",
+  "hex_path": "/Volumes/2tb/mydata/code/业务作业/周俊杰作业/单片机/firmware/build/heart_flow.ihx",
+  "hex_sha256_before_and_after": "a19f4afada46a3e3ca3100270a14c772466fe1da099c31dcc8dd5ae4f4460a8f",
+  "capture_script_sha256": "37340d62dc2d52e043d1dd3fc2f79b3045c1b3de8051a5c09000973d07cf4f7a",
+  "artifact_sha256": {
+    "commands.s51": "d5713b612797e26602c69fed241193aa32786faa2b20ef63926473144200d92f",
+    "frames.csv": "3dd90205fa04b1d04730d1402ed6233e79a4eaaf9c6109f6c62f1290bf81bfa7",
+    "pins.vcd": "91393b5f7d0e357b0c183d3cc84f4f99f4af6c0f39e5b0634a382f1aa19fdafc",
+    "s51.log": "ade21e418eeb1a0af56aecfeef12b455e1e9303ccd470b7917e46d320596c62a",
+    "summary.txt": "49b29c2cb3ed28635c3fe90d42101593ac4f5ee1cafd0f38e81469b8de31d6b9"
+  }
+}

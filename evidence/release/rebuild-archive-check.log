@@ -1,0 +1,7 @@
+package=source-snapshot.tar.gz
+package_sha256=af0caa5f78a8430957d8b09ac24217ed4a7f98325f2093b50f7eede83da3fbc7
+entry_count=13
+relative_path_check=PASS
+appledouble_entry_check=PASS
+duplicate_entry_check=PASS
+snapshot_manifest_match=PASS

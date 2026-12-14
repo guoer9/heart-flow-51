@@ -1,0 +1,5 @@
+HEX SHA-256 a19f4afada46a3e3ca3100270a14c772466fe1da099c31dcc8dd5ae4f4460a8f
+PASS HEX identity matches requested artifact
+PASS captured SFR VCD at 1ps resolution
+PASS default status redraw starts after exactly 1500 Timer 2 ISR writes
+FAIL simulator log is missing timed key-input checkpoints

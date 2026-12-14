@@ -1,0 +1,4 @@
+overall=BLOCKED
+reason=ValueError: simulator log is missing timed key-input checkpoints
+run_id=run-20261214T153304.215417Z
+evidence=evidence/lcd/run-20261214T153304.215417Z

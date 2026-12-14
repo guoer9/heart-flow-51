@@ -1,0 +1,2 @@
+$ tar -xzf source-snapshot.tar.gz into an isolated temporary directory
+extract=PASS

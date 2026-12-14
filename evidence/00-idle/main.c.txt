@@ -1,0 +1,14 @@
+#include <8051.h>
+
+void main(void)
+{
+    /* Establish safe idle levels before peripheral drivers are added. */
+    P0 = 0x0F;
+    P1 = 0x00;
+    P2 = 0x00;
+    P3 = 0xFF;
+
+    for (;;) {
+        /* Firmware behavior is implemented in the next project phase. */
+    }
+}

@@ -1,0 +1,26 @@
+# Generated firmware outputs
+firmware/build/
+*.asm
+*.ihx
+*.lk
+*.lst
+*.map
+*.mem
+*.rel
+*.rst
+*.sym
+
+# Local system files
+.DS_Store
+.serena/
+
+# Supplied encrypted course reference pack stays local
+/加密A0005 51单片机的LED彩灯控制器设计(心形流水灯)/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Editor and local project metadata
+.DS_Store
+.serena/

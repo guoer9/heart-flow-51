@@ -1,0 +1,9 @@
+Parsed from firmware/build/main.rst without rebuilding.
+latch_setb=0x0116
+latch_break=0x0118
+mode=0x0e
+speed=0x0f
+frame=0x10
+welcome_left=0x11
+frame_elapsed=0x13
+lcd_state=0x19

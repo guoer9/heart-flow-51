@@ -1,0 +1,11 @@
+step 1700 ms
+break 0x0196
+commands 1 echo ENTRY;state;run
+break 0x0357
+commands 2 echo RETI;state;run
+break bits w 0x92
+commands 3 echo LATCH;state;run
+break bits w 0x91
+commands 4 echo SHIFT;state;run
+step 40 ms
+quit

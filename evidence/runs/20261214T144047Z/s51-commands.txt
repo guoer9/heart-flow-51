@@ -1,0 +1,37 @@
+step 200 ms
+set hardware port[3] 0xfb
+break sfr w 0xb0
+step 80 ms
+state
+info hardware port[3]
+step 80 ms
+state
+info hardware port[3]
+step 100 ms
+state
+info hardware port[3]
+set hardware port[3] 0xff
+step 30 ms
+set hardware port[3] 0xe3
+step 80 ms
+state
+info hardware port[3]
+step 80 ms
+state
+info hardware port[3]
+step 80 ms
+state
+info hardware port[3]
+step 80 ms
+state
+info hardware port[3]
+step 80 ms
+state
+info hardware port[3]
+step 80 ms
+state
+info hardware port[3]
+step 100 ms
+state
+info hardware port[3]
+quit

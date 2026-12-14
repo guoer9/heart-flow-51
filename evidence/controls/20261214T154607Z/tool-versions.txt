@@ -1,0 +1,4 @@
+s51_path=/opt/homebrew/bin/s51
+s51_version:
+/opt/homebrew/bin/s51: 0.9.9
+Python 3.13.5

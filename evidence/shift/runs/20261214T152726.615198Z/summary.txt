@@ -1,0 +1,22 @@
+PASS: 86 STCP rising edges, each preceded by 16 SHCP rising edges.
+Boot: /OE=1 from reset, latch 0000 at 1302000000 ps, /OE=0 at 1306000000 ps, latch 0001 at 1808000000 ps.
+Mode 0 in frames.csv denotes the boot blank, not a selectable mode.
+The six P3.2 low/high pairs advanced modes 1 to 6 and returned to 1.
+
+Mode 1: 19 observed latches, entered at ring frame 1. First cycle and repeat: 0001 0002 0004 0008 0010 0020 0040 0080 0100 0200 0400 0800 1000 2000 4000 8000 0001
+Mode 2: 10 observed latches, entered at ring frame 3. First cycle and repeat: 0404 0808 1010 2020 4040 8080 0101 0202 0404
+Mode 3: 11 observed latches, entered at ring frame 4. First cycle and repeat: 0820 1010 2008 4004 8002 0001 0100 0280 0440 0820
+Mode 4: 8 observed latches, entered at ring frame 2. First cycle and repeat: 0038 00E0 E000 3800 0E00 000E 0038
+Mode 5: 10 observed latches, entered at ring frame 1. First cycle and repeat: 0001 8003 E00F F83F FEFF F83F E00F 8003 0001
+Mode 6: 9 observed latches, entered at ring frame 1. First cycle and repeat: C007 701C 3838 1C70 0EE0 07C0 0380 C007
+Mode 1: 18 observed latches, entered at ring frame 3. First cycle and repeat: 0004 0008 0010 0020 0040 0080 0100 0200 0400 0800 1000 2000 4000 8000 0001 0002 0004
+
+P3.2 press/release in ps:
+4500000000274 4555000000282
+6055001000492 6110001000499
+7770001000731 7825002000739
+9005002000013 9060001999972
+10560002998852 10615002998811
+11955002997811 12010003997770
+
+Measured in s51 at MCU pins. LED positions are decoded using the specified two-chip wiring and active-high LEDs.

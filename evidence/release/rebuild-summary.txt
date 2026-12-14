@@ -1,0 +1,14 @@
+status=PASS
+generated_utc=2026-12-14T15:47:59Z
+archive=source-snapshot.tar.gz
+archive_sha256=af0caa5f78a8430957d8b09ac24217ed4a7f98325f2093b50f7eede83da3fbc7
+archive_entries=13
+snapshot_source_check=1
+isolated_build=1
+effects_test=1
+isolated_hex_hash=1
+hex_byte_compare=1
+s51_command=1
+p37_pulse_check=1
+release_hex_hash=1
+s51_scope=instruction-level simulation only

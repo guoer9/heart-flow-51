@@ -1,0 +1,118 @@
+uCsim, Copyright (C) 1997 Daniel Drotos.
+uCsim comes with ABSOLUTELY NO WARRANTY; for details type `show w'.
+This is free software, and you are welcome to redistribute it
+under certain conditions; type `show c' for details.
+set hardware vcd[0] new 0
+set hardware vcd[0] add sfr 0x90
+set hardware vcd[0] add sfr 0xa0
+set hardware vcd[0] add sfr 0xb0
+set hardware vcd[0] add sfr 0xc8
+set hardware vcd[0] output "/Volumes/2tb/mydata/code/\e4\b8\9a\e5\8a\a1\e4\bd\9c\e4\b8\9a/\e5\91\a8\e4\bf\8a\e6\9d\b0\e4\bd\9c\e4\b8\9a/\e5\8d\95\e7\89\87\e6\9c\ba/evidence/lcd/run-20261214T153640.359421Z/lcd-bus.vcd"
+set hardware vcd[0] start
+step 1650 ms
+state
+info hardware port[3]
+set hardware port[3] 0xfb
+Stop at 0x0003aa: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0f 83 08 06 5f 83 13 13
+@R0 02 .  ACC= 0x13  19 .  B= 0x01
+@R1 00 .  PSW= 0x41 CY=0 AC=1 OV=0 P=1
+SP 0x2f -> 00 74 03 00 fa 05 10 02
+   DPTR= 0x0800 @DPTR= 0xe2 226 .
+0x03aa    e5 19    MOV    A,0x19                                     
+F 0x0003aa
+CPU state= OK PC= 0x0003aa frequency= 12000000 HZ
+Operation since last reset= 2833018 vclks
+Inst= 1082912 Fetch= 2128764 Read= 560074 Write= 144180
+Total time since last reset= 1.650000999954463 sec (19800012 clks)
+Time in isr = 0.362296999997229 sec (4347564 clks) 21.96%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000050
+Simulation: stopped
+Runtime: 0.144927 sec
+port[3]
+P3    11111111 0xff 255 . (Value in SFR register)
+Pin3  11111111 0xff 255 . (Output of outside circuits)
+Port3 11111111 0xff 255 . (Value on the port pins)
+Configuration memory of port
+0x00 00000001 . Turn/get on/off state (bool, RW)
+0x01 000000ff . Outside value of port pins (int, RW)
+0x02 000000ff . Value of the port (int, RO)
+0x03 000000ff . Value of output register (int, RW)
+
+info hardware port[3]
+step 25 ms
+state
+info hardware port[3]
+set hardware port[3] 0xff
+info hardwaport[3]
+P3    11111111 0xff 255 . (Value in SFR register)
+Pin3  11111011 0xfb 251 . (Output of outside circuits)
+Port3 11111111 0xff 255 . (Value on the port pins)
+Configuration memory of port
+0x00 00000001 . Turn/get on/off state (bool, RW)
+0x01 000000fb . Outside value of port pins (int, RW)
+0x02 000000fb . Value of the port (int, RO)
+0x03 000000ff . Value of output register (int, RW)
+
+Stop at 0x0003b0: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0f 63 08 02 5f 63 23 23
+@R0 02 .  ACC= 0x23  35 #  B= 0x01
+@R1 00 .  PSW= 0x41 CY=0 AC=1 OV=0 P=1
+SP 0x2f -> 00 74 03 00 fa 05 10 02
+   DPTR= 0x0800 @DPTR= 0xe2 226 .
+0x03b0    80 f8    SJMP   0x03aa                                     
+F 0x0003b0
+CPU state= OK PC= 0x0003b0 frequency= 12000000 HZ
+Operation since last reset= 2876014 vclks
+Inst= 1099359 Fetch= 2160309 Read= 568655 Write= 147050
+Total time since last reset= 1.675001999952413 sec (20100024 clks)
+Time in isr = 0.369522999997037 sec (4434276 clks) 22.06%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000050
+Simulation: stopped
+Runtime: 0.147434 sec
+port[3]
+P3    01111111 0x7f 127 . (Value in SFR register)
+Pin3  11111011 0xfb 251 . (Output of outside circuits)
+Port3 01111111 0x7f 127 . (Value on the port pins)
+Configuration memory of port
+0x00 00000001 . Turn/get on/off state (bool, RW)
+0x01 000000fb . Outside value of port pins (int, RW)
+0x02 0000007b { Value of the port (int, RO)
+0x03 0000007f . Value of output register (int, RW)
+re port[3]
+step 100 ms
+state
+set hardware vcd[0] stop
+quit
+port[3]
+P3    01111111 0x7f 127 . (Value in SFR register)
+Pin3  11111111 0xff 255 . (Output of outside circuits)
+Port3 01111111 0x7f 127 . (Value on the port pins)
+Configuration memory of port
+0x00 00000001 . Turn/get on/off state (bool, RW)
+0x01 000000ff . Outside value of port pins (int, RW)
+0x02 0000007f . Value of the port (int, RO)
+0x03 0000007f . Value of output register (int, RW)
+
+Stop at 0x0003b0: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0f 63 08 02 5f 63 23 23
+@R0 02 .  ACC= 0x23  35 #  B= 0x01
+@R1 00 .  PSW= 0x41 CY=0 AC=1 OV=0 P=1
+SP 0x2f -> 00 74 03 00 fa 05 10 02
+   DPTR= 0x0800 @DPTR= 0xe2 226 .
+0x03b0    80 f8    SJMP   0x03aa                                     
+F 0x0003b0
+CPU state= OK PC= 0x0003b0 frequency= 12000000 HZ
+Operation since last reset= 3046620 vclks
+Inst= 1165364 Fetch= 2288746 Read= 602730 Write= 155144
+Total time since last reset= 1.775002999944208 sec (21300036 clks)
+Time in isr = 0.395651999996344 sec (4747824 clks) 22.29%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000050
+Simulation: stopped
+Runtime: 0.155710 sec

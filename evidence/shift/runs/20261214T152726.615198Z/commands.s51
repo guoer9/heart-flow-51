@@ -1,0 +1,32 @@
+set hw vcd add port_1_cfg 2 3 0
+set hw vcd add port_3_cfg 2 2
+set hw vcd output "pins.vcd"
+set hw vcd start
+info hw vcd
+step 4500 ms
+set hw port[3] 0xfb
+step 55 ms
+set hw port[3] 0xff
+step 1500 ms
+set hw port[3] 0xfb
+step 55 ms
+set hw port[3] 0xff
+step 1660 ms
+set hw port[3] 0xfb
+step 55 ms
+set hw port[3] 0xff
+step 1180 ms
+set hw port[3] 0xfb
+step 55 ms
+set hw port[3] 0xff
+step 1500 ms
+set hw port[3] 0xfb
+step 55 ms
+set hw port[3] 0xff
+step 1340 ms
+set hw port[3] 0xfb
+step 55 ms
+set hw port[3] 0xff
+step 2780 ms
+set hw vcd stop
+quit

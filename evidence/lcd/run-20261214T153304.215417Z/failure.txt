@@ -1,0 +1,1 @@
+ValueError: simulator log is missing timed key-input checkpoints

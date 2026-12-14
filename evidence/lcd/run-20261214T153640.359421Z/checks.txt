@@ -1,0 +1,13 @@
+HEX SHA-256 a19f4afada46a3e3ca3100270a14c772466fe1da099c31dcc8dd5ae4f4460a8f
+PASS HEX identity matches requested artifact
+PASS captured SFR VCD at 1ps resolution
+PASS default status redraw starts after exactly 1500 Timer 2 ISR writes
+PASS P3.2 external input is low for one press and released
+PASS one accepted key event produces one 60 ms active-low buzzer pulse
+PASS welcome, default status, and post-key RAM equal firmware glyph expectations
+PASS 1024 clear, 224 welcome, 448 status, and 32 key-update data samples
+PASS active-low chip select and E falling-edge transaction accounting
+PASS raw samples show welcome icon byte and mode digit 1-to-2 byte change at page 1, column 84
+PASS Playwright/Chrome offline file screenshot 1840x1200
+PASS PNG decoded, has visible detail, and exceeds readability dimensions
+FAIL module 'playwright' has no attribute '__version__'

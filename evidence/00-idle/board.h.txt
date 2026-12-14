@@ -1,0 +1,27 @@
+#ifndef HEART_FLOW_BOARD_H
+#define HEART_FLOW_BOARD_H
+
+#include <8051.h>
+
+/* 1602 LCD in four-bit mode. P0 requires external pull-ups. */
+#define LCD_D4 P0_0
+#define LCD_D5 P0_1
+#define LCD_D6 P0_2
+#define LCD_D7 P0_3
+#define LCD_RS P0_4
+#define LCD_ENABLE P0_5
+
+/* Two cascaded 74HC595 devices drive the sixteen LEDs. */
+#define LED_SHIFT_DATA P1_0
+#define LED_SHIFT_CLOCK P1_1
+#define LED_LATCH_CLOCK P1_2
+
+/* Active-low push buttons. */
+#define KEY_MODE P3_2
+#define KEY_SPEED_UP P3_3
+#define KEY_SPEED_DOWN P3_4
+
+/* Active-low control for the PNP-driven active buzzer. */
+#define BUZZER_ENABLE_N P3_7
+
+#endif

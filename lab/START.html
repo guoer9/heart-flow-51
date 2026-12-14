@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AT89C52 爱心流水灯｜Windows 机房操作页</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #182230;
+      --muted: #536273;
+      --line: #cbd5df;
+      --soft: #f3f7fa;
+      --accent: #0a5b78;
+      --accent-soft: #e7f3f7;
+      --warn: #7b4a00;
+      --warn-soft: #fff5df;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { background: #e9eef2; }
+
+    body {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+      color: var(--ink);
+      background: #fff;
+      font: 15px/1.65 "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif;
+    }
+
+    h1, h2, h3 { line-height: 1.25; }
+    h1 { margin: 0; font-size: 32px; letter-spacing: .02em; }
+    h2 { margin: 28px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--accent); font-size: 22px; }
+    h3 { margin: 18px 0 8px; font-size: 17px; }
+    p { margin: 8px 0; }
+    ul, ol { margin: 8px 0 12px; padding-left: 1.5em; }
+    li { margin: 4px 0; }
+    code, pre, .mono { font-family: "Cascadia Mono", "Consolas", "Courier New", monospace; }
+    code { padding: 1px 4px; background: #eef2f5; border-radius: 3px; }
+    a { color: #005d8a; }
+    a:focus, a:hover { color: #8b3e00; }
+
+    .hero {
+      padding: 22px 24px;
+      border: 1px solid #a8c7d3;
+      border-left: 8px solid var(--accent);
+      background: linear-gradient(135deg, #f7fbfd, #e7f3f7);
+    }
+
+    .kicker {
+      margin: 0 0 4px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+
+    .subtitle { margin-top: 8px; color: var(--muted); }
+
+    .entry-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0 4px;
+    }
+
+    .entry {
+      display: block;
+      padding: 14px 16px;
+      border: 1px solid #77aebd;
+      border-radius: 6px;
+      background: #fff;
+      text-decoration: none;
+    }
+
+    .entry strong { display: block; color: var(--accent); font-size: 16px; }
+    .entry span { display: block; margin-top: 3px; color: var(--muted); font-size: 13px; }
+
+    .path-note { margin-top: 8px; color: var(--muted); font-size: 12px; }
+
+    .callout {
+      margin: 16px 0;
+      padding: 12px 16px;
+      border: 1px solid #b7c8d2;
+      border-left: 5px solid var(--accent);
+      background: var(--soft);
+    }
+
+    .callout.warn {
+      border-color: #e8cc91;
+      border-left-color: #c17a00;
+      background: var(--warn-soft);
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .fact {
+      min-height: 82px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .fact-label { color: var(--muted); font-size: 12px; }
+    .fact-value { margin-top: 4px; font-weight: 700; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .panel {
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .panel h3 { margin-top: 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 7px 8px;
+      border: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th { background: #edf4f7; font-weight: 700; }
+    tr { break-inside: avoid; }
+
+    .step-no {
+      display: inline-block;
+      min-width: 24px;
+      margin-right: 4px;
+      padding: 1px 5px;
+      border-radius: 12px;
+      color: #fff;
+      background: var(--accent);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    pre {
+      overflow-x: auto;
+      margin: 10px 0 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      background: #f7f9fa;
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .small { color: var(--muted); font-size: 13px; }
+    .blank { color: #7c8994; }
+
+    footer {
+      margin-top: 30px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 760px) {
+      body { padding: 14px; }
+      h1 { font-size: 26px; }
+      .entry-row, .facts, .grid-2 { grid-template-columns: 1fr; }
+      table { font-size: 12px; }
+      th, td { padding: 6px; }
+    }
+
+    @media print {
+      html { background: #fff; }
+      body { max-width: none; padding: 0; font-size: 10.5pt; }
+      h1 { font-size: 24pt; }
+      h2 { margin-top: 18pt; font-size: 16pt; }
+      h3 { font-size: 12pt; }
+      .hero, .callout, .panel, .fact, pre, table { break-inside: avoid; }
+      .entry { color: #000; }
+      a { color: #000; text-decoration: underline; }
+      .path-note { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <p class="kicker">离线操作页 · Windows 机房 · AT89C52</p>
+    <h1>爱心流水灯仿真与现场验收</h1>
+    <p class="subtitle">先核对固件，再建图仿真。仿真通过后按课程安排领料。现场数据填写在本页旁的 CSV 验收记录模板中。</p>
+    <div class="entry-row" aria-label="离线资料入口">
+      <a class="entry" data-project-link="evidence/patterns/index.html" href="../evidence/patterns/index.html">
+        <strong>播放 16 灯心形流水</strong>
+        <span>编译灯态回放 · 离线入口</span>
+      </a>
+      <a class="entry" data-project-link="hardware/schematic.pdf" href="../hardware/schematic.pdf">
+        <strong>打开硬件原理图</strong>
+        <span>hardware/schematic.pdf · 离线入口</span>
+      </a>
+    </div>
+    <p class="path-note">以上资料可在本机离线打开。</p>
+  </header>
+
+  <section aria-labelledby="facts-title">
+    <h2 id="facts-title">先确认这四项</h2>
+    <div class="facts">
+      <div class="fact">
+        <div class="fact-label">固件文件</div>
+        <div class="fact-value"><code>heart_flow.hex</code></div>
+      </div>
+      <div class="fact">
+        <div class="fact-label">本次应核对的 SHA-256</div>
+        <div class="fact-value mono">a19f4afada46a3e3ca3100270a14c772466fe1da099c31dcc8dd5ae4f4460a8f</div>
+      </div>
+      <div class="fact">
+        <div class="fact-label">单片机与时钟</div>
+        <div class="fact-value">AT89C52 / C52，12 MHz</div>
+      </div>
+      <div class="fact">
+        <div class="fact-label">显示目标</div>
+        <div class="fact-value">128×64 KS0108 兼容图形 LCD</div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="layout-title">
+    <h2 id="layout-title">资料目录</h2>
+    <p>解压后从本页开始操作。固件、图纸、仿真工程和留证材料按下列目录查找。</p>
+    <pre>解压根/
+├─ START.html                         ← 本页
+├─ heart_flow.hex                     ← Proteus 加载的固件
+├─ hardware/                          ← 图纸和接线表
+├─ evidence/
+│  ├─ release/heart_flow.hex           ← 发布 HEX 副本
+│  └─ patterns/index.html              ← 编译灯态回放
+├─ report/                             ← 报告阶段稿
+├─ firmware/                           ← 源代码和构建资料
+├─ proteus/                            ← 现场 Proteus 工程
+└─ captures/                           ← 原始截图和现场照片</pre>
+    <p class="small">两个入口使用本地相对路径。若浏览器提示找不到文件，请检查对应资料是否已解压到目录所示位置。</p>
+  </section>
+
+  <section aria-labelledby="hash-title">
+    <h2 id="hash-title">第一步，核对 HEX</h2>
+    <p>以解压目录中的 <code>heart_flow.hex</code> 作为 Proteus 的程序文件。先在 Windows PowerShell 分别读取根目录文件和留存的发布副本。</p>
+    <pre>cd "D:\你的课程目录\解压目录"
+Get-FileHash .\heart_flow.hex -Algorithm SHA256
+Get-FileHash .\evidence\release\heart_flow.hex -Algorithm SHA256</pre>
+    <p>两条命令输出的 <code>Hash</code> 都应与下面的目标值一致，大小写差异不影响比较。</p>
+    <pre class="mono">a19f4afada46a3e3ca3100270a14c772466fe1da099c31dcc8dd5ae4f4460a8f</pre>
+    <p>将实际 Hash 填入 CSV 的“现场实际值”栏，再记录“通过”或“失败”。文件名、路径和 Hash 都写入留证记录。</p>
+  </section>
+
+  <section aria-labelledby="create-title">
+    <h2 id="create-title">第二步，在 Proteus 新建项目</h2>
+    <div class="callout warn">
+      <strong>项目起点</strong>
+      <span>资料中没有现成 <code>.pdsprj</code> 可直接打开。请在机房按硬件图纸和接线表新建项目，保存到 <code>proteus/</code> 目录。</span>
+    </div>
+    <ol>
+      <li><span class="step-no">1</span>打开 Proteus，选择新建工程并创建原理图。工程文件名和实际保存路径写入 CSV。</li>
+      <li><span class="step-no">2</span>按 <code>hardware/</code> 中的图纸放置器件。选择能运行仿真的器件模型，并记录库中实际型号和封装显示名。纯符号只用于标注时不承担仿真。</li>
+      <li><span class="step-no">3</span>放置 AT89C52、12 MHz 晶振与复位、两片级联 74HC595、16 路 LED 与独立限流电阻、KS0108 兼容图形 LCD、按键和蜂鸣器驱动。</li>
+      <li><span class="step-no">4</span>按下面的信号表逐线核对。重点检查 P1.3 的 <code>/OE</code>，避免把输出使能脚接成其他驱动脚。</li>
+      <li><span class="step-no">5</span>保存工程后，给单片机属性中的程序文件加载根目录 <code>heart_flow.hex</code>，时钟或处理器频率设置为 12 MHz。属性栏实际名称写入 CSV。</li>
+      <li><span class="step-no">6</span>保存全部工程文件并留存一次能辨认电路和运行状态的原始截图。</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="wiring-title">
+    <h2 id="wiring-title">第三步，逐线核对接口</h2>
+    <p>下表列出固件使用的接口。按图纸、器件数据手册和 Proteus 模型属性核对实际引脚编号与有效电平。</p>
+    <table>
+      <thead>
+        <tr><th>信号</th><th>固件端</th><th>应接对象</th><th>现场要看什么</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>LED 串行数据</td><td><code>P1.0</code></td><td>74HC595 <code>SER</code></td><td>16 位数据在移位时序中逐位变化</td></tr>
+        <tr><td>LED 移位时钟</td><td><code>P1.1</code></td><td>两片 74HC595 <code>SHCP</code></td><td>一次更新应有 16 个移位时钟</td></tr>
+        <tr><td>LED 锁存时钟</td><td><code>P1.2</code></td><td>两片 74HC595 <code>STCP</code></td><td>移位完成后出现锁存边沿</td></tr>
+        <tr><td>输出使能</td><td><code>P1.3</code></td><td>两片 74HC595 <code>/OE</code></td><td><code>/OE</code> 低有效。不要接到数据、时钟或锁存脚</td></tr>
+        <tr><td>LCD 数据</td><td><code>P2.0–P2.7</code></td><td>LCD <code>D0–D7</code></td><td>按位序连接，记录模型实际引脚号</td></tr>
+        <tr><td>LCD 命令/数据</td><td><code>P1.4</code></td><td><code>RS</code></td><td>命令写入与显示数据写入状态正确</td></tr>
+        <tr><td>LCD 写使能</td><td><code>P1.5</code></td><td><code>E</code></td><td>写入由 <code>E</code> 下降沿锁存</td></tr>
+        <tr><td>左半屏片选</td><td><code>P1.6</code></td><td>LCD 模块的左半屏片选外引</td><td>低有效。按模块实际标注核对，不能直接当作裸控制器的一根片选脚</td></tr>
+        <tr><td>右半屏片选</td><td><code>P1.7</code></td><td>LCD 模块的右半屏片选外引</td><td>低有效。按模块实际标注核对，不能直接当作裸控制器的一根片选脚</td></tr>
+        <tr><td>LCD 复位</td><td><code>P3.5</code></td><td><code>RESET_N</code></td><td>低有效复位，释放后再初始化</td></tr>
+        <tr><td>LCD 读写</td><td>固定电平</td><td><code>R/W → GND</code></td><td>按模块资料和模型接口核对</td></tr>
+        <tr><td>按键</td><td><code>P3.2 / P3.3 / P3.4</code></td><td>模式 / 加速 / 减速</td><td>按下接地，端口读到低电平</td></tr>
+        <tr><td>蜂鸣器</td><td><code>P3.7</code></td><td>有源蜂鸣器驱动</td><td>低有效控制脉冲</td></tr>
+      </tbody>
+    </table>
+    <div class="callout warn">
+      <strong>模块与裸控制器的片选</strong>
+      <span>图形 LCD 模块通常只引出左、右两个片选端，按模块的实际型号和引脚标注连接。KS0108 裸控制器的片选条件是 <code>CS1B</code> 与 <code>CS2B</code> 同时为低、<code>CS3</code> 为高。不要把裸控制器的三根片选脚误当成模块的三根外引脚。模块可能已在板上完成半屏译码，必须查模块资料或 Proteus 模型确认。若模型外部片选输入为高有效，而固件输出为低有效，逐线反相并记录器件与接线。</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="run-title">
+    <h2 id="run-title">第四步，运行与验收</h2>
+    <h3>欢迎页和默认状态</h3>
+    <ol>
+      <li>启动仿真，观察图形 LCD 显示“爱心流水灯”欢迎页约 1.5 秒，然后进入状态页。默认状态应为模式 1、速度 3。</li>
+      <li>在欢迎页期间按下任一有效按键，应提前跳转到状态页，并按该按键更新模式或速度。</li>
+      <li>模式切换后先核对状态页编号，再观察后续动画帧。切换瞬间不要求肉眼看到 LED 位置立刻变化。</li>
+      <li>动画运行期间按模式、加速、减速键。有效按下应继续推进动画，并为每个有效按键产生一次短鸣。</li>
+      <li>每次模式键有效按下进入下一模式。六种模式完成后回到第一种。模式编号、现场看到的灯态和截图路径写入 CSV。</li>
+      <li>按住一个键时只记一次按下事件。松开后再次按下，才产生下一次事件。</li>
+    </ol>
+
+    <h3>六种模式的目标观察</h3>
+    <table>
+      <thead><tr><th>模式</th><th>编译帧表的目标形态</th><th>现场观察与截图</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>单灯沿心形轮廓顺时针追逐</td><td class="blank">留空，填写实际方向、起点和证据路径</td></tr>
+        <tr><td>2</td><td>两个光点相隔 8 位，同向顺时针追逐</td><td class="blank">留空，填写两点间距和实际运动方向</td></tr>
+        <tr><td>3</td><td>左右对称光点从下尖端向双瓣展开</td><td class="blank">留空，填写对称性和展开方向</td></tr>
+        <tr><td>4</td><td>左右双瓣交替推进</td><td class="blank">留空，填写交替顺序</td></tr>
+        <tr><td>5</td><td>从顶部凹点 L0 沿两侧展开再收拢，L8 不亮</td><td class="blank">留空，填写两侧展开、收拢和 L8 状态</td></tr>
+        <tr><td>6</td><td>分组波浪从双瓣向下尖端传递</td><td class="blank">留空，填写波浪方向和分组情况</td></tr>
+      </tbody>
+    </table>
+
+    <h3>五档速度和边界</h3>
+    <p>下表中的帧间隔是固件的名义目标，用于现场对照。实测时间写入 CSV，连续加速和减速都要检查边界不回绕。</p>
+    <table>
+      <thead><tr><th>档位</th><th>名义帧间隔</th><th>操作</th><th>现场实际值</th></tr></thead>
+      <tbody>
+        <tr><td>1，慢</td><td>280 ms</td><td>连续减速后停在此档，不再下降</td><td class="blank">留空手填</td></tr>
+        <tr><td>2，较慢</td><td>220 ms</td><td>逐档加速或减速经过</td><td class="blank">留空手填</td></tr>
+        <tr><td>3，中</td><td>160 ms</td><td>记录 LED 帧间隔</td><td class="blank">留空手填</td></tr>
+        <tr><td>4，较快</td><td>110 ms</td><td>逐档加速或减速经过</td><td class="blank">留空手填</td></tr>
+        <tr><td>5，快</td><td>70 ms</td><td>连续加速后停在此档，不再上升</td><td class="blank">留空手填</td></tr>
+      </tbody>
+    </table>
+
+    <h3>短鸣目标</h3>
+    <table>
+      <thead><tr><th>场景</th><th>目标</th><th>现场填写</th></tr></thead>
+      <tbody>
+        <tr><td>单次有效按键</td><td>一次低有效短鸣，名义 60 ms</td><td class="blank">实际持续时间、听感、证据</td></tr>
+        <tr><td>三个键同时有效</td><td>三个短鸣依次处理，每次名义 60 ms，间隔名义 10 ms</td><td class="blank">实际脉冲数量、持续时间、间隔</td></tr>
+        <tr><td>动画期间按键</td><td>P3.x 稳定变低至空闲态 P3.7 首个低沿目标 ≤25 ms，包含消抖。LCD 与 LED 延迟另行测量</td><td class="blank">分别填写蜂鸣器、LCD、LED 延迟</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="probe-title">
+    <h2 id="probe-title">第五步，用探头或逻辑分析仪观察</h2>
+    <table>
+      <thead><tr><th>观察点</th><th>应看到的内容</th><th>异常时先查</th></tr></thead>
+      <tbody>
+        <tr><td><code>P1.0 / SER</code> 与 <code>P1.1 / SHCP</code></td><td>每次 LED 更新移入 16 位数据，移位时钟约 16 个脉冲</td><td>两片 74HC595 级联方向、数据线、时钟线</td></tr>
+        <tr><td><code>P1.2 / STCP</code></td><td>移位完成后出现锁存边沿，输出再呈现新灯态</td><td>锁存边沿、探头地、P1.2 是否误接其他脚</td></tr>
+        <tr><td><code>P1.3 / /OE</code></td><td>低电平允许 74HC595 输出，高电平关闭输出</td><td>有效电平、是否误接到驱动或锁存脚</td></tr>
+        <tr><td><code>P1.5 / E</code></td><td>LCD 写入数据时由高到低的下降沿</td><td>RS 状态、E 极性、数据建立时间</td></tr>
+        <tr><td><code>P1.6 / CS1_N</code> 与 <code>P1.7 / CS2_N</code></td><td>左右半屏分别被低有效选中</td><td>模型实际极性、逐线反相、左右半屏映射</td></tr>
+        <tr><td><code>P3.7</code></td><td>有效按键后出现低有效短鸣脉冲</td><td>按键低电平、消抖采样、蜂鸣器驱动极性</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <strong>延迟的记录口径</strong>
+      <span>蜂鸣器延迟从对应按键端口 <code>P3.2</code>、<code>P3.3</code> 或 <code>P3.4</code> 稳定变低的边沿，量到蜂鸣器空闲且无待鸣事件时 <code>P3.7</code> 的第一个低沿。目标不超过 25 ms，包含固件消抖时间。另从同一个按键端口稳定变低边沿分别量到 LCD 状态变化和 LED 输出变化，记录为独立指标。逻辑分析仪触发位置和预触发窗口只决定波形窗口，不是响应延迟。</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="trouble-title">
+    <h2 id="trouble-title">异常定位顺序</h2>
+    <table>
+      <thead><tr><th>现象</th><th>先做的检查</th><th>记录什么</th></tr></thead>
+      <tbody>
+        <tr><td>模式切换瞬间灯态看起来没变</td><td>先检查 LCD 模式编号，再观察后续动画帧。帧位相同不代表按键无效。若后续帧仍不更新，再检查 16 位数据和 <code>STCP</code> 锁存边沿。</td><td>模式编号、后续帧、数据线与锁存线波形</td></tr>
+        <tr><td>LED 全灭或全亮</td><td>检查 <code>/OE</code> 的低有效关系、74HC595 电源和输出端方向。</td><td>实际逻辑电平和器件型号</td></tr>
+        <tr><td>LCD 只亮半屏或左右颠倒</td><td>检查 CS1、CS2 的低有效关系和模型是否为高有效输入。高有效时逐线反相。</td><td>模型属性、反相器件和波形</td></tr>
+        <tr><td>LCD 无字或乱码</td><td>检查 P2.0–P2.7 位序、RS、E 下降沿、R/W 接地和 RESET_N。</td><td>接口表逐项结果</td></tr>
+        <tr><td>响应延迟看起来过长</td><td>分别检查按键端口低沿、P3.7 首个低沿、LCD 更新和 LED 输出变化。触发位置与预触发窗口单独记录。</td><td>按键及各输出的时间游标值</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="archive-title">
+    <h2 id="archive-title">第六步，截图和工程归档</h2>
+    <ol>
+      <li>Proteus 工程及其依赖文件保存到 <code>proteus/</code>。保留可重新打开的原始工程文件。</li>
+      <li>电路全图、欢迎页、六种模式、五档边界、按键短鸣和异常波形保存到 <code>captures/</code>。保留原始截图，再从原始文件制作报告插图。</li>
+      <li>Windows 软件版本、命令输出、Hash、测量日志和现场填写后的 CSV 保存到 <code>evidence/</code>。目录约定见 <code>留证目录说明.txt</code>。</li>
+      <li>报告引用截图时填写对应文件名、日期、固件 Hash 和截图能证明的内容。没有实际截图和测量值的项目保持待验状态。</li>
+      <li>确认根目录 <code>heart_flow.hex</code> 与 <code>evidence/release/heart_flow.hex</code> 的 SHA-256 都符合目标值，并将两条 PowerShell 命令的实际输出记入验收 CSV。</li>
+    </ol>
+  </section>
+
+  <footer>
+    页面版本按当前固件接口基线编写。现场实际器件型号、仿真结果、测量值和截图路径以验收 CSV 及原始证据为准。
+  </footer>
+
+  <script>
+    (function () {
+      var inLabStaging = /[\\/]lab[\\/]START\.html$/i.test(window.location.pathname);
+      var links = document.querySelectorAll('[data-project-link]');
+      links.forEach(function (link) {
+        var target = link.getAttribute('data-project-link');
+        link.href = inLabStaging ? '../' + target : './' + target;
+      });
+    }());
+  </script>
+</body>
+</html>

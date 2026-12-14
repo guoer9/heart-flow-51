@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AT89C52 爱心流水灯 · 发布复验证据</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", sans-serif;
+      color: #1f2937;
+      background: #eef2f6;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #eef2f6; }
+    main { width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding: 40px 0 64px; }
+    header, section {
+      background: #ffffff;
+      border: 1px solid #d8dee8;
+      border-radius: 14px;
+      box-shadow: 0 5px 20px rgba(28, 39, 56, 0.06);
+    }
+    header { padding: 32px 36px; margin-bottom: 20px; }
+    section { padding: 28px 32px; margin: 20px 0; }
+    h1 { margin: 8px 0 12px; font-size: 30px; letter-spacing: -0.02em; }
+    h2 { margin: 0 0 18px; font-size: 22px; }
+    h3 { margin: 8px 0 10px; font-size: 15px; color: #374151; }
+    p { line-height: 1.7; margin: 8px 0; }
+    .eyebrow { margin: 0; color: #2563eb; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; }
+    .meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+    .meta div { padding: 14px 16px; background: #f7f9fc; border-radius: 10px; }
+    .meta strong { display: block; font-size: 12px; color: #64748b; margin-bottom: 5px; }
+    .meta span { display: block; overflow-wrap: anywhere; font-size: 14px; }
+    .source-label { margin-top: 18px; color: #64748b; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    pre {
+      margin: 0;
+      padding: 16px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #172033;
+      background: #f6f8fb;
+      border: 1px solid #e1e7ef;
+      border-radius: 9px;
+      font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    details { margin-top: 18px; }
+    summary { cursor: pointer; color: #2563eb; font-weight: 600; }
+    .scope { color: #4b5563; }
+    @media (max-width: 760px) {
+      main { width: min(100% - 24px, 1180px); padding-top: 18px; }
+      header, section { padding: 22px 18px; }
+      .meta { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header id="overview">
+      <p class="eyebrow">RELEASE EVIDENCE · PASS</p>
+      <h1>AT89C52 爱心流水灯发布复验</h1>
+      <p>本页由本地原始日志生成，保留命令、工具版本、构建输出、测试输出和 s51 采样结果。</p>
+      <div class="meta">
+        <div><strong>生成时间 UTC</strong><span>2026-12-14T15:47:59Z</span></div>
+        <div><strong>快照包 SHA-256</strong><span>af0caa5f78a8430957d8b09ac24217ed4a7f98325f2093b50f7eede83da3fbc7</span></div>
+        <div><strong>可加载 HEX SHA-256</strong><span>a19f4afada46a3e3ca3100270a14c772466fe1da099c31dcc8dd5ae4f4460a8f</span></div>
+      </div>
+      <p class="scope">证据来源是 evidence/release/ 下的重建日志和命令文件。s51 结果的范围是 12 MHz C52 指令级仿真。硬件实测与 Proteus 不在本次证据范围内。</p>
+    </header>
+
+    <section id="build-and-version">
+      <h2>构建与工具版本</h2>
+      <p>以下区块直接读取隔离解包目录中的构建命令输出和本机工具版本记录。</p>
+      <div class="source-label">数据源文件 · rebuild-tool-versions.txt</div><h3>工具版本原始输出</h3><pre>generated_utc=2026-12-14T15:47:59Z
+$ sdcc --version
+SDCC : mcs51/z80/z180/r2k/r2ka/r3ka/r4k/r5k/r6k/sm83/tlcs90/ez80/z80n/r800/ds390/pic16/pic14/TININative/ds400/hc08/s08/stm8/pdk13/pdk14/pdk15/mos6502/mos65c02/f8/f8l TD- 4.6.0 #16555 (Mac OS X ppc)
+published under GNU General Public License (GPL)
+$ s51 -v
+s51: 0.9.9
+$ make --version
+GNU Make 3.81
+Copyright (C) 2006  Free Software Foundation, Inc.
+$ cc --version
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: arm64-apple-darwin25.5.0
+$ python3 --version
+Python 3.9.6
+</pre>
+      <div class="source-label">数据源文件 · rebuild-build.log</div><h3>SDCC 构建原始输出</h3><pre>$ make -C firmware all
+mkdir -p build
+sdcc -mmcs51 --model-small --std-c11 -Iinclude -c src/main.c -o build/main.rel
+sdcc -mmcs51 --model-small --std-c11 -Iinclude -c src/effects.c -o build/effects.rel
+sdcc -mmcs51 --model-small --std-c11 -Iinclude -c src/lcd.c -o build/lcd.rel
+sdcc -mmcs51 --model-small --std-c11 -Iinclude -o build/heart_flow.ihx build/main.rel build/effects.rel build/lcd.rel
+</pre>
+    </section>
+
+    <section id="effects-test">
+      <h2>灯效帧表测试</h2>
+      <p>以下区块直接读取当前快照执行 tools/test_effects.sh 的输出。</p>
+      <div class="source-label">数据源文件 · rebuild-effects.log</div><h3>灯效测试原始输出</h3><pre>$ ./tools/test_effects.sh
+PASS effects: six distinct patterns, valid frames, minimum-distance transitions
+</pre>
+    </section>
+
+    <section id="p37-sampling">
+      <h2>P3.7 蜂鸣器采样</h2>
+      <p>以下命令驱动 s51 输入，采样结果由实际 s51 输出按既有校验规则提取。结果保留 60 ms 鸣响和 10 ms 间隔的测量值。</p>
+      <div class="source-label">数据源文件 · s51-commands.txt</div><h3>s51 指令输入</h3><pre>step 200 ms
+set hardware port[3] 0xfb
+break sfr w 0xb0
+step 80 ms
+state
+info hardware port[3]
+step 80 ms
+state
+info hardware port[3]
+step 100 ms
+state
+info hardware port[3]
+set hardware port[3] 0xff
+step 30 ms
+set hardware port[3] 0xe3
+step 80 ms
+state
+info hardware port[3]
+step 80 ms
+state
+info hardware port[3]
+step 80 ms
+state
+info hardware port[3]
+step 80 ms
+state
+info hardware port[3]
+step 80 ms
+state
+info hardware port[3]
+step 80 ms
+state
+info hardware port[3]
+step 100 ms
+state
+info hardware port[3]
+quit
+</pre>
+      <div class="source-label">数据源文件 · rebuild-s51-pulses.txt</div><h3>P3.7 采样结果</h3><pre>sample=1 time_ms=220.887 P3.7=0
+sample=2 time_ms=280.921 P3.7=1
+sample=3 time_ms=380.921 P3.7=1
+sample=4 time_ms=431.130 P3.7=0
+sample=5 time_ms=491.131 P3.7=1
+sample=6 time_ms=501.156 P3.7=0
+sample=7 time_ms=561.201 P3.7=1
+sample=8 time_ms=571.226 P3.7=0
+sample=9 time_ms=631.271 P3.7=1
+sample=10 time_ms=731.271 P3.7=1
+PASS P3.7: one 60 ms pulse for held Mode; three 60 ms pulses with 10 ms gaps for simultaneous keys
+</pre>
+      <details>
+        <summary>查看完整 s51 原始输出</summary>
+        <div class="source-label">数据源文件 · rebuild-s51.log</div><h3>s51 原始输出</h3><pre>$ s51 -q -t C52 -X 12M firmware/build/heart_flow.ihx &lt; evidence/release/s51-commands.txt
+uCsim, Copyright (C) 1997 Daniel Drotos.
+uCsim comes with ABSOLUTELY NO WARRANTY; for details type `show w'.
+This is free software, and you are welcome to redistribute it
+under certain conditions; type `show c' for details.
+step 200 ms
+set hardware port[3] 0xfb
+break sfr w 0xb0
+step 80 ms
+state
+info hardware port[3]
+step 80 ms
+state
+info hardware port[3]
+step 100 ms
+state
+info hardware port[3]
+set hardware port[3] 0xff
+Stop at 0x0003aa: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0f 23 08 04 7f 23 00 00
+@R0 02 .  ACC= 0x00   0 .  B= 0x01
+@R1 00 .  PSW= 0x40 CY=0 AC=1 OV=0 P=0
+SP 0x2f -&gt; 00 74 00 00 fa 08 10 02
+   DPTR= 0x083f @DPTR= 0xac 172 .
+0x03aa    e5 19    MOV    A,0x19                                     
+F 0x0003aa
+
+step 30 ms
+set hardware port[3] 0xe3
+step 80 ms
+state
+info hardware port[3]
+step 80 ms
+state
+info hardware port[3]
+step 80 ms
+state
+info hardware port[3]
+step 80 ms
+state
+info hardware port[3]
+step 80 ms
+state
+info hardware port[3]
+step 80 ms
+state
+info hardware port[3]
+step 100 ms
+state
+info hardware port[3]
+quit
+
+Stop at 0x000195: (112) Event break
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0d 0c 08 04 01 01 ff 01
+@R0 00 .  ACC= 0x01   1 .  B= 0x01
+@R1 01 .  PSW= 0x01 CY=0 AC=0 OV=0 P=1
+SP 0x45 -&gt; 01 fe 01 00 00 01 40 0f
+   DPTR= 0x0801 @DPTR= 0xf6 246 .
+0x0195    22       RET                                               
+F 0x000195
+Event `write' at sfr[0xb0]
+CPU state= OK PC= 0x000195 frequency= 12000000 HZ
+Operation since last reset= 393429 vclks
+Inst= 146670 Fetch= 286094 Read= 75178 Write= 32157
+Total time since last reset= 0.220887000000200 sec (2650644 clks)
+Time in isr = 0.034548000000014 sec (414576 clks) 15.64%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000045
+Simulation: stopped
+Runtime: 0.020767 sec
+port[3]
+P3    01111111 0x7f 127 . (Value in SFR register)
+Pin3  11111011 0xfb 251 . (Output of outside circuits)
+Port3 01111111 0x7f 127 . (Value on the port pins)
+Configuration memory of port
+0x00 00000001 . Turn/get on/off state (bool, RW)
+0x01 000000fb . Outside value of port pins (int, RW)
+0x02 0000007b { Value of the port (int, RO)
+0x03 0000007f . Value of output register (int, RW)
+
+Stop at 0x000175: (112) Event break
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0d 0c 08 06 00 00 ff 00
+@R0 00 .  ACC= 0x01   1 .  B= 0x01
+@R1 01 .  PSW= 0x01 CY=0 AC=0 OV=0 P=1
+SP 0x45 -&gt; 01 fe 00 00 00 00 41 0f
+   DPTR= 0x0800 @DPTR= 0xe2 226 .
+0x0175    75 15 02 MOV    0x15,#0x02                                 
+F 0x000175
+Event `write' at sfr[0xb0]
+CPU state= OK PC= 0x000175 frequency= 12000000 HZ
+Operation since last reset= 500662 vclks
+Inst= 185146 Fetch= 359405 Read= 96786 Write= 44471
+Total time since last reset= 0.280920999999404 sec (3371052 clks)
+Time in isr = 0.050639000000030 sec (607668 clks) 18.03%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000052
+Simulation: stopped
+Runtime: 0.025844 sec
+port[3]
+P3    11111111 0xff 255 . (Value in SFR register)
+Pin3  11111011 0xfb 251 . (Output of outside circuits)
+Port3 11111111 0xff 255 . (Value on the port pins)
+Configuration memory of port
+0x00 00000001 . Turn/get on/off state (bool, RW)
+0x01 000000fb . Outside value of port pins (int, RW)
+0x02 000000fb . Value of the port (int, RO)
+0x03 000000ff . Value of output register (int, RW)
+
+Stop at 0x0001c9: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     09 08 08 06 5f 83 23 00
+@R0 00 .  ACC= 0x01   1 .  B= 0x01
+@R1 00 .  PSW= 0x01 CY=0 AC=0 OV=0 P=1
+SP 0x3f -&gt; 41 0f 83 08 06 5f 83 23
+   DPTR= 0x0800 @DPTR= 0xe2 226 .
+0x01c9    f5 1a    MOV    0x1a,A                                     
+F 0x0001c9
+CPU state= OK PC= 0x0001c9 frequency= 12000000 HZ
+Operation since last reset= 671205 vclks
+Inst= 251175 Fetch= 487891 Read= 130859 Write= 52455
+Total time since last reset= 0.380920999996734 sec (4571052 clks)
+Time in isr = 0.076545000000056 sec (918540 clks) 20.09%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000052
+Simulation: stopped
+Runtime: 0.034119 sec
+port[3]
+P3    11111111 0xff 255 . (Value in SFR register)
+Pin3  11111011 0xfb 251 . (Output of outside circuits)
+Port3 11111111 0xff 255 . (Value on the port pins)
+Configuration memory of port
+0x00 00000001 . Turn/get on/off state (bool, RW)
+0x01 000000fb . Outside value of port pins (int, RW)
+0x02 000000fb . Value of the port (int, RO)
+0x03 000000ff . Value of output register (int, RW)
+
+Stop at 0x0001b5: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0f 83 08 06 5f 83 23 23
+@R0 02 .  ACC= 0x23  35 #  B= 0x01
+@R1 00 .  PSW= 0x00 CY=0 AC=0 OV=0 P=0
+SP 0x3f -&gt; 41 0f 83 08 06 5f 83 23
+   DPTR= 0x0800 @DPTR= 0xe2 226 .
+0x01b5    c2 cf    CLR    0xcf0xc8 &lt;T2CON&gt;.7                         
+F 0x0001b5
+
+Stop at 0x000195: (112) Event break
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0d 0c 08 06 03 03 ff 03
+@R0 00 .  ACC= 0x03   3 .  B= 0x01
+@R1 00 .  PSW= 0x00 CY=0 AC=0 OV=0 P=0
+SP 0x45 -&gt; 01 fe 03 01 01 01 41 0f
+   DPTR= 0x0803 @DPTR= 0xb5 181 .
+0x0195    22       RET                                               
+F 0x000195
+Event `write' at sfr[0xb0]
+CPU state= OK PC= 0x000195 frequency= 12000000 HZ
+Operation since last reset= 756667 vclks
+Inst= 284331 Fetch= 552080 Read= 147859 Write= 56728
+Total time since last reset= 0.431129999995393 sec (5173560 clks)
+Time in isr = 0.090910000000070 sec (1090920 clks) 21.09%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000052
+Simulation: stopped
+Runtime: 0.038403 sec
+port[3]
+P3    01111111 0x7f 127 . (Value in SFR register)
+Pin3  11100011 0xe3 227 . (Output of outside circuits)
+Port3 01111111 0x7f 127 . (Value on the port pins)
+Configuration memory of port
+0x00 00000001 . Turn/get on/off state (bool, RW)
+0x01 000000e3 . Outside value of port pins (int, RW)
+0x02 00000063 c Value of the port (int, RO)
+0x03 0000007f . Value of output register (int, RW)
+
+Stop at 0x000175: (112) Event break
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0d 0c 08 02 00 00 fd 00
+@R0 00 .  ACC= 0x01   1 .  B= 0x01
+@R1 00 .  PSW= 0x01 CY=0 AC=0 OV=0 P=1
+SP 0x45 -&gt; 01 fe 00 00 00 00 40 0f
+   DPTR= 0x0800 @DPTR= 0xe2 226 .
+0x0175    75 15 02 MOV    0x15,#0x02                                 
+F 0x000175
+Event `write' at sfr[0xb0]
+CPU state= OK PC= 0x000175 frequency= 12000000 HZ
+Operation since last reset= 859484 vclks
+Inst= 323878 Fetch= 628662 Read= 168396 Write= 62426
+Total time since last reset= 0.491130999993791 sec (5893572 clks)
+Time in isr = 0.106996000000086 sec (1283952 clks) 21.79%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000052
+Simulation: stopped
+Runtime: 0.043564 sec
+port[3]
+P3    11111111 0xff 255 . (Value in SFR register)
+Pin3  11100011 0xe3 227 . (Output of outside circuits)
+Port3 11111111 0xff 255 . (Value on the port pins)
+Configuration memory of port
+0x00 00000001 . Turn/get on/off state (bool, RW)
+0x01 000000e3 . Outside value of port pins (int, RW)
+0x02 000000e3 . Value of the port (int, RO)
+0x03 000000ff . Value of output register (int, RW)
+
+Stop at 0x000195: (112) Event break
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0d 0c 08 02 00 00 fd 00
+@R0 00 .  ACC= 0x02   2 .  B= 0x01
+@R1 00 .  PSW= 0x81 CY=1 AC=0 OV=0 P=1
+SP 0x45 -&gt; 01 fe 00 00 00 00 40 0f
+   DPTR= 0x0800 @DPTR= 0xe2 226 .
+0x0195    22       RET                                               
+F 0x000195
+Event `write' at sfr[0xb0]
+CPU state= OK PC= 0x000195 frequency= 12000000 HZ
+Operation since last reset= 876605 vclks
+Inst= 330493 Fetch= 641549 Read= 171812 Write= 63244
+Total time since last reset= 0.501155999993588 sec (6013872 clks)
+Time in isr = 0.109611000000089 sec (1315332 clks) 21.87%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000052
+Simulation: stopped
+Runtime: 0.044584 sec
+port[3]
+P3    01111111 0x7f 127 . (Value in SFR register)
+Pin3  11100011 0xe3 227 . (Output of outside circuits)
+Port3 01111111 0x7f 127 . (Value on the port pins)
+Configuration memory of port
+0x00 00000001 . Turn/get on/off state (bool, RW)
+0x01 000000e3 . Outside value of port pins (int, RW)
+0x02 00000063 c Value of the port (int, RO)
+0x03 0000007f . Value of output register (int, RW)
+
+Stop at 0x000175: (112) Event break
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0d 0c 08 02 00 00 fe 00
+@R0 00 .  ACC= 0x01   1 .  B= 0x01
+@R1 00 .  PSW= 0x01 CY=0 AC=0 OV=0 P=1
+SP 0x45 -&gt; 01 fe 00 00 00 00 40 0f
+   DPTR= 0x0800 @DPTR= 0xe2 226 .
+0x0175    75 15 02 MOV    0x15,#0x02                                 
+F 0x000175
+Event `write' at sfr[0xb0]
+CPU state= OK PC= 0x000175 frequency= 12000000 HZ
+Operation since last reset= 979104 vclks
+Inst= 370123 Fetch= 718711 Read= 192288 Write= 68105
+Total time since last reset= 0.561200999995308 sec (6734412 clks)
+Time in isr = 0.125152000000104 sec (1501824 clks) 22.30%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000052
+Simulation: stopped
+Runtime: 0.049957 sec
+port[3]
+P3    11111111 0xff 255 . (Value in SFR register)
+Pin3  11100011 0xe3 227 . (Output of outside circuits)
+Port3 11111111 0xff 255 . (Value on the port pins)
+Configuration memory of port
+0x00 00000001 . Turn/get on/off state (bool, RW)
+0x01 000000e3 . Outside value of port pins (int, RW)
+0x02 000000e3 . Value of the port (int, RO)
+0x03 000000ff . Value of output register (int, RW)
+
+Stop at 0x000195: (112) Event break
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0d 0c 08 02 00 00 fe 00
+@R0 00 .  ACC= 0x01   1 .  B= 0x01
+@R1 00 .  PSW= 0x81 CY=1 AC=0 OV=0 P=1
+SP 0x45 -&gt; 01 fe 00 00 00 00 40 0f
+   DPTR= 0x0800 @DPTR= 0xe2 226 .
+0x0195    22       RET                                               
+F 0x000195
+Event `write' at sfr[0xb0]
+CPU state= OK PC= 0x000195 frequency= 12000000 HZ
+Operation since last reset= 996225 vclks
+Inst= 376738 Fetch= 731598 Read= 195704 Write= 68923
+Total time since last reset= 0.571225999995595 sec (6854712 clks)
+Time in isr = 0.127767000000107 sec (1533204 clks) 22.37%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000052
+Simulation: stopped
+Runtime: 0.051038 sec
+port[3]
+P3    01111111 0x7f 127 . (Value in SFR register)
+Pin3  11100011 0xe3 227 . (Output of outside circuits)
+Port3 01111111 0x7f 127 . (Value on the port pins)
+Configuration memory of port
+0x00 00000001 . Turn/get on/off state (bool, RW)
+0x01 000000e3 . Outside value of port pins (int, RW)
+0x02 00000063 c Value of the port (int, RO)
+0x03 0000007f . Value of output register (int, RW)
+
+Stop at 0x000175: (112) Event break
+     R0 R1 R2 R3 R4 R5 R6 R7
+     0d 0c 08 02 00 00 ff 00
+@R0 00 .  ACC= 0x01   1 .  B= 0x01
+@R1 00 .  PSW= 0x01 CY=0 AC=0 OV=0 P=1
+SP 0x45 -&gt; 01 fe 00 00 00 00 40 0f
+   DPTR= 0x0800 @DPTR= 0xe2 226 .
+0x0175    75 15 02 MOV    0x15,#0x02                                 
+F 0x000175
+Event `write' at sfr[0xb0]
+CPU state= OK PC= 0x000175 frequency= 12000000 HZ
+Operation since last reset= 1098734 vclks
+Inst= 416393 Fetch= 808673 Read= 216134 Write= 73927
+Total time since last reset= 0.631270999997315 sec (7575252 clks)
+Time in isr = 0.143856000000123 sec (1726272 clks) 22.79%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000052
+Simulation: stopped
+Runtime: 0.056241 sec
+port[3]
+P3    11111111 0xff 255 . (Value in SFR register)
+Pin3  11100011 0xe3 227 . (Output of outside circuits)
+Port3 11111111 0xff 255 . (Value on the port pins)
+Configuration memory of port
+0x00 00000001 . Turn/get on/off state (bool, RW)
+0x01 000000e3 . Outside value of port pins (int, RW)
+0x02 000000e3 . Value of the port (int, RO)
+0x03 000000ff . Value of output register (int, RW)
+
+Stop at 0x0001c9: (104) Breakpoint
+     R0 R1 R2 R3 R4 R5 R6 R7
+     09 08 08 02 5f 83 33 00
+@R0 00 .  ACC= 0x00   0 .  B= 0x01
+@R1 00 .  PSW= 0x00 CY=0 AC=0 OV=0 P=0
+SP 0x3f -&gt; 40 0f 83 08 02 5f 83 33
+   DPTR= 0x0800 @DPTR= 0xe2 226 .
+0x01c9    f5 1a    MOV    0x1a,A                                     
+F 0x0001c9
+CPU state= OK PC= 0x0001c9 frequency= 12000000 HZ
+Operation since last reset= 1269277 vclks
+Inst= 482422 Fetch= 937159 Read= 250207 Write= 81911
+Total time since last reset= 0.731271000000179 sec (8775252 clks)
+Time in isr = 0.169762000000149 sec (2037144 clks) 23.21%
+Time in idle= 0.000000000000000 sec (0 clks) 0.00%
+Most value of stack pointer= 0x000052
+Simulation: stopped
+Runtime: 0.064664 sec
+port[3]
+P3    11111111 0xff 255 . (Value in SFR register)
+Pin3  11100011 0xe3 227 . (Output of outside circuits)
+Port3 11111111 0xff 255 . (Value on the port pins)
+Configuration memory of port
+0x00 00000001 . Turn/get on/off state (bool, RW)
+0x01 000000e3 . Outside value of port pins (int, RW)
+0x02 000000e3 . Value of the port (int, RO)
+0x03 000000ff . Value of output register (int, RW)
+</pre>
+      </details>
+    </section>
+
+    <section id="artifact-check">
+      <h2>产物复验</h2>
+      <p>源码快照内容哈希、HEX SHA-256 和逐字节比较均来自实际命令输出。</p>
+      <div class="source-label">数据源文件 · rebuild-source-check.log</div><h3>快照源码哈希输出</h3><pre>$ shasum -a 256 -c SNAPSHOT_SOURCE_SHA256.txt
+firmware/Makefile: OK
+firmware/src/effects.c: OK
+firmware/src/lcd.c: OK
+firmware/src/main.c: OK
+firmware/include/board.h: OK
+firmware/include/effects.h: OK
+firmware/include/glyphs.h: OK
+firmware/include/lcd.h: OK
+tests/test_effects.c: OK
+tools/check_environment.sh: OK
+tools/test_effects.sh: OK
+tools/record_validation.sh: OK
+</pre>
+      <div class="source-label">数据源文件 · rebuild-hex-sha256.txt</div><h3>隔离重建 HEX 哈希输出</h3><pre>a19f4afada46a3e3ca3100270a14c772466fe1da099c31dcc8dd5ae4f4460a8f  firmware/build/heart_flow.ihx
+$ shasum -a 256 firmware/build/heart_flow.ihx
+a19f4afada46a3e3ca3100270a14c772466fe1da099c31dcc8dd5ae4f4460a8f  firmware/build/heart_flow.ihx
+expected_baseline_sha256=a19f4afada46a3e3ca3100270a14c772466fe1da099c31dcc8dd5ae4f4460a8f
+baseline_hash=PASS
+</pre>
+      <div class="source-label">数据源文件 · rebuild-hex-compare.txt</div><h3>HEX 逐字节比较输出</h3><pre>$ cmp -s firmware/build/heart_flow.ihx evidence/release/heart_flow.hex
+byte_for_byte_compare=PASS
+</pre>
+    </section>
+  </main>
+</body>
+</html>
